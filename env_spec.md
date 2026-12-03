@@ -40,6 +40,8 @@ Notes:
 | `fire` | bool `HxW` | Burning cells. Spread is stochastic with rate `fire_spread_rate`. |
 | `flood` | bool `HxW` | Flooded cells. Spread is stochastic with rate `flood_spread_rate`. |
 
+**Mutual exclusion [DECISION]:** a cell can never be both on fire and flooded. Flood wins: fire cannot spread into a flooded cell, and when flood spreads into a burning cell the fire is extinguished. The generator never places both in one cell, and Member 4's `hazards.step` enforces the rule every step. Fire or flood can still overlap with terrain, for example a flooded `BLOCKED_ROAD` or a burning `RUBBLE` cell. Victims can sit in any of these cells.
+
 `BLOCKED_ROAD` and `RUBBLE` are static for v0.1 and may become dynamic later. They are reported once. Fire and flood change over time, so they need **re-observation** (the `info_age` mechanic, section 7).
 
 ### 2.3 Victims
@@ -73,7 +75,7 @@ All drones start on a charging station (cycled if drones > stations) at full bat
 | 1 | `SOUTH` | row + 1 | `move_cost` |
 | 2 | `EAST` | col + 1 | `move_cost` |
 | 3 | `WEST` | col - 1 | `move_cost` |
-| 4 | `SCAN` | Hover and run an active, high-quality sensor sweep | `scan_cost = 1.5` |
+| 4 | `SCAN` | Hover and run an active, high-quality sensor sweep | `scan_cost = 1.2` |
 | 5 | `REPORT` | Send **all** `pending` detections to the command center | `report_cost = 0.5` |
 | 6 | `RECHARGE` | Gain `recharge_rate` battery. Only valid on a station cell | 0 |
 
@@ -256,7 +258,7 @@ All in a YAML file, loaded into a dataclass `EnvConfig`. **Defaults for the base
 | `n_victims` | 8 | |
 | `max_steps` | 200 | Mission time limit |
 | `battery_capacity` | 40 | |
-| `move_cost`, `scan_cost`, `report_cost`, `idle_cost` | 1.0, 1.5, 0.5, 0.2 | |
+| `move_cost`, `scan_cost`, `report_cost`, `idle_cost` | 1.0, 1.2, 0.5, 0.2 | |
 | `recharge_rate` | 8.0 | |
 | `obs_radius` | 3 | |
 | `sense_radius_passive`, `sense_radius_scan` | 1, 2 | |
@@ -328,6 +330,7 @@ drone_rl/
 ### Tests M1 will ship
 - `pettingzoo.test.parallel_api_test`
 - Random-action rollouts for 100 seeds with no crashes
+- An invariant check that `fire & flood` is empty after every step
 - Same seed gives identical rollouts (determinism)
 - Observation and state shapes are constant across `grid_*` and `n_drones` configs
 
