@@ -1,0 +1,154 @@
+"""Seeded map generator (env_spec.md section 12). Owner: Member 1.
+
+generate_map(cfg, seed) is fully determined by (cfg, seed).
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import numpy as np
+
+from drone_rl.env.state import BLOCKED_ROAD, OPEN, RUBBLE
+
+FAMILIES = ("grid_city", "organic", "dense_rubble", "riverside")
+_NBRS = ((-1, 0), (1, 0), (0, -1), (0, 1))
+
+
+@dataclass
+class MapSpec:
+    family: str
+    seed: int
+    terrain: np.ndarray
+    stations: list
+    fire: np.ndarray
+    flood: np.ndarray
+    victims: list
+
+
+def _grow(rng, H, W, start, size, forbidden):
+    """Randomly grow a connected cluster of up to `size` cells from `start`."""
+    cells = []
+    if forbidden[start]:
+        return cells
+    frontier = [start]
+    seen = {start}
+    while frontier and len(cells) < size:
+        idx = int(rng.integers(len(frontier)))
+        cur = frontier.pop(idx)
+        cells.append(cur)
+        for dr, dc in _NBRS:
+            n = (cur[0] + dr, cur[1] + dc)
+            if 0 <= n[0] < H and 0 <= n[1] < W and n not in seen and not forbidden[n]:
+                seen.add(n)
+                frontier.append(n)
+    return cells
+
+
+def _place_stations(rng, H, W, n):
+    first = (int(rng.integers(H)), int(rng.integers(W)))
+    stations = [first]
+    rr, cc = np.meshgrid(np.arange(H), np.arange(W), indexing="ij")
+    dist = np.abs(rr - first[0]) + np.abs(cc - first[1])
+    while len(stations) < n:
+        best = np.argwhere(dist == dist.max())
+        pick = tuple(int(x) for x in best[int(rng.integers(len(best)))])
+        stations.append(pick)
+        dist = np.minimum(dist, np.abs(rr - pick[0]) + np.abs(cc - pick[1]))
+    return stations
+
+
+def generate_map(cfg, seed: int) -> MapSpec:
+    rng = np.random.default_rng([int(seed), 0])
+    H, W = cfg.grid_h, cfg.grid_w
+    sev = cfg.severity
+    family = FAMILIES[int(rng.integers(len(FAMILIES)))]
+    rr, cc = np.meshgrid(np.arange(H), np.arange(W), indexing="ij")
+
+    # --- terrain -----------------------------------------------------------
+    if family == "grid_city":
+        road = (rr % 4 == 0) | (cc % 4 == 0)
+        rub = (~road) & (rng.random((H, W)) < min(0.9, 0.30 * sev))
+        blk = road & (rng.random((H, W)) < min(0.9, 0.08 * sev))
+    elif family == "organic":
+        rub = np.zeros((H, W), bool)
+        for _ in range(max(1, int(round(H * W / 40 * sev)))):
+            cr, ccol = int(rng.integers(H)), int(rng.integers(W))
+            rad = int(rng.integers(1, 4))
+            rub |= (np.abs(rr - cr) + np.abs(cc - ccol)) <= rad
+        blk = rng.random((H, W)) < min(0.9, 0.05 * sev)
+    elif family == "dense_rubble":
+        rub = rng.random((H, W)) < min(0.9, 0.35 * sev)
+        blk = rng.random((H, W)) < min(0.9, 0.06 * sev)
+    else:  # riverside
+        rub = rng.random((H, W)) < min(0.9, 0.12 * sev)
+        blk = rng.random((H, W)) < min(0.9, 0.05 * sev)
+    terrain = np.full((H, W), OPEN, np.int8)
+    terrain[rub] = RUBBLE
+    terrain[blk] = BLOCKED_ROAD
+
+    # --- stations (always on open ground) ----------------------------------
+    stations = _place_stations(rng, H, W, cfg.n_stations)
+    station_mask = np.zeros((H, W), bool)
+    for s in stations:
+        terrain[s] = OPEN
+        station_mask[s] = True
+    near_station = np.zeros((H, W), bool)
+    for s in stations:
+        near_station |= (np.abs(rr - s[0]) + np.abs(cc - s[1])) <= 1
+
+    # --- initial hazards (fire and flood never share a cell) ---------------
+    n_inc = max(2, int(round(cfg.incident_density * sev * H * W)))
+    flood = np.zeros((H, W), bool)
+    fire = np.zeros((H, W), bool)
+    if family == "riverside":
+        vertical = bool(rng.integers(2))
+        n_lines = H if vertical else W
+        span = W if vertical else H
+        pos = int(rng.integers(2, span - 2)) if span > 5 else 0
+        for k in range(n_lines):
+            pos = int(np.clip(pos + int(rng.integers(-1, 2)), 0, span - 2))
+            for w in range(2):
+                cell = (k, pos + w) if vertical else (pos + w, k)
+                if not near_station[cell]:
+                    flood[cell] = True
+        n_fire = max(1, n_inc // 2)
+    else:
+        n_fire = max(1, n_inc // 2)
+        n_flood = max(1, n_inc - n_fire)
+        forb = near_station.copy()
+        start = (int(rng.integers(H)), int(rng.integers(W)))
+        for c in _grow(rng, H, W, start, n_flood, forb):
+            flood[c] = True
+    forb = near_station | flood
+    n_clusters = 2 if n_fire >= 4 else 1
+    for k in range(n_clusters):
+        size = n_fire // n_clusters + (1 if k < n_fire % n_clusters else 0)
+        start = (int(rng.integers(H)), int(rng.integers(W)))
+        for c in _grow(rng, H, W, start, size, forb):
+            fire[c] = True
+    assert not (fire & flood).any()
+
+    # --- victims (reachable and returnable within one battery charge) ------
+    nearest = np.full((H, W), 10 ** 6)
+    for s in stations:
+        nearest = np.minimum(nearest, np.abs(rr - s[0]) + np.abs(cc - s[1]))
+    round_trip = 2 * nearest * cfg.move_cost + 2 * cfg.scan_cost + cfg.report_cost
+    ok = (round_trip <= 0.9 * cfg.battery_capacity) & ~fire & ~station_mask
+    if ok.sum() < cfg.n_victims:  # grid/battery combo too harsh: relax
+        ok = ~fire & ~station_mask
+    rub_c = [(int(x[0]), int(x[1])) for x in np.argwhere(ok & (terrain == RUBBLE))]
+    oth_c = [(int(x[0]), int(x[1])) for x in np.argwhere(ok & (terrain != RUBBLE))]
+    n_rub = min(int(rng.binomial(cfg.n_victims, cfg.victim_rubble_bias)), len(rub_c))
+    n_oth = cfg.n_victims - n_rub
+    if n_oth > len(oth_c):
+        n_oth = len(oth_c)
+        n_rub = min(cfg.n_victims - n_oth, len(rub_c))
+    victims = []
+    for pool, n in ((rub_c, n_rub), (oth_c, n_oth)):
+        if n > 0:
+            idx = rng.choice(len(pool), size=n, replace=False)
+            victims += [pool[int(i)] for i in idx]
+    order = rng.permutation(len(victims))
+    victims = [victims[int(i)] for i in order]
+
+    return MapSpec(family, int(seed), terrain, stations, fire, flood, victims)

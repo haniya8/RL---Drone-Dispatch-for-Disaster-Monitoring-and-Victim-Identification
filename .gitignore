@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+runs/
+checkpoints/
+*.pt
+# course material kept local
+*.pdf
+work_distribution.xlsx

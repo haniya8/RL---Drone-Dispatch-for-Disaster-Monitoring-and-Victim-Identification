@@ -1,0 +1,77 @@
+"""Environment configuration (env_spec.md section 11)."""
+from __future__ import annotations
+
+import dataclasses
+from dataclasses import dataclass
+
+# Fixed seed split (env_spec.md section 12). Never change.
+TRAIN_SEEDS = (0, 999)
+VAL_SEEDS = (1000, 1099)
+TEST_SEEDS = (2000, 2099)
+
+
+@dataclass
+class EnvConfig:
+    # World
+    grid_h: int = 16
+    grid_w: int = 16
+    n_drones: int = 3
+    n_stations: int = 2
+    n_victims: int = 8
+    max_steps: int = 200
+    max_drones: int = 8  # critic state is padded to this many drones
+
+    # Battery
+    battery_capacity: float = 40.0
+    move_cost: float = 1.0
+    scan_cost: float = 1.2
+    report_cost: float = 0.5
+    idle_cost: float = 0.2
+    recharge_rate: float = 8.0
+
+    # Observation
+    obs_radius: int = 3
+    state_grid: int = 16
+    age_norm: float = 50.0
+    refresh_age: int = 20  # fire/flood info older than this may be re-reported
+    dup_window: int = 10
+
+    # Sensing (Member 4 may replace the model)
+    sense_radius_passive: int = 1
+    sense_radius_scan: int = 2
+    detect_prob_passive: float = 0.5
+    detect_prob_scan: float = 0.95
+    rubble_occlusion: float = 0.4
+    false_positive_rate: float = 0.02
+
+    # Hazards / scenario
+    incident_density: float = 0.08
+    fire_spread_rate: float = 0.05
+    flood_spread_rate: float = 0.03
+    severity: float = 1.0
+    victim_rubble_bias: float = 0.6
+
+    # Misc
+    seed: int = 0
+    record: bool = False
+    end_when_all_reported: bool = False
+
+    @classmethod
+    def from_yaml(cls, path: str, **overrides) -> "EnvConfig":
+        import yaml
+
+        with open(path, "r", encoding="utf-8") as f:
+            data = yaml.safe_load(f) or {}
+        data.update(overrides)
+        return cls(**data)
+
+    def replace(self, **kw) -> "EnvConfig":
+        return dataclasses.replace(self, **kw)
+
+    def validate(self) -> None:
+        if self.n_drones > self.max_drones:
+            raise ValueError("n_drones must be <= max_drones")
+        if self.n_stations < 1:
+            raise ValueError("need at least one charging station")
+        if self.grid_h * self.grid_w < self.n_stations + self.n_victims:
+            raise ValueError("grid too small for stations + victims")

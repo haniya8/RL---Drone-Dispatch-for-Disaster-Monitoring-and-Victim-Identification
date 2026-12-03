@@ -1,0 +1,7 @@
+grid_h: 24
+grid_w: 24
+n_drones: 5
+n_stations: 3
+n_victims: 14
+max_steps: 300
+battery_capacity: 50

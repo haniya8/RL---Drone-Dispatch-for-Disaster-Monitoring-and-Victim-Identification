@@ -40,7 +40,7 @@ Notes:
 | `fire` | bool `HxW` | Burning cells. Spread is stochastic with rate `fire_spread_rate`. |
 | `flood` | bool `HxW` | Flooded cells. Spread is stochastic with rate `flood_spread_rate`. |
 
-**Mutual exclusion [DECISION]:** a cell can never be both on fire and flooded. Flood wins: fire cannot spread into a flooded cell, and when flood spreads into a burning cell the fire is extinguished. The generator never places both in one cell, and Member 4's `hazards.step` enforces the rule every step. Fire or flood can still overlap with terrain, for example a flooded `BLOCKED_ROAD` or a burning `RUBBLE` cell. Victims can sit in any of these cells.
+**Mutual exclusion [DECISION]:** a cell can never be both on fire and flooded. Flood wins: fire cannot spread into a flooded cell, and when flood spreads into a burning cell the fire is extinguished. The generator never places both in one cell, and Member 4's `hazards.step` enforces the rule every step. Hazards also never spread into charging-station cells, so stations stay safe. Fire or flood can still overlap with terrain, for example a flooded `BLOCKED_ROAD` or a burning `RUBBLE` cell. Victims can sit in any of these cells.
 
 `BLOCKED_ROAD` and `RUBBLE` are static for v0.1 and may become dynamic later. They are reported once. Fire and flood change over time, so they need **re-observation** (the `info_age` mechanic, section 7).
 
@@ -90,7 +90,7 @@ Invalid actions are masked. The mask is a `bool[7]` returned in the observation.
 - Move actions are valid only if `battery >= move_cost`. (Moves off the grid are *not* masked in v0.1. They are a wasteful no-op the agent learns to avoid.)
 - A `DEPLETED` drone ignores whatever action it picks. Its mask is `[False]*6 + [True]` (only index 6 is left set), so the mask is never all-False, which would break masked sampling. The env treats the action as a no-op.
 
-If an invalid action is submitted anyway (for example by a baseline), the env treats it as a no-op with no battery cost and emits an `INVALID_ACTION` event.
+If an invalid action is submitted anyway (for example by a baseline), the env treats it as an idle no-op that costs `idle_cost` and emits an `INVALID_ACTION` event. If no action is valid, index 6 is set in the mask as an idle fallback, so the mask is never all-False. The mask is a bool `[7]` in the code, and the observation carries it as `int8` 0/1 because gymnasium's `MultiBinary` space requires that.
 
 ---
 
@@ -214,7 +214,7 @@ Each `step()` produces an `events` list, which is also placed in `info`. Rewards
 | Event | Fields | Emitted when |
 |---|---|---|
 | `NEW_AREA_COVERED` | agent, n_cells | Cells newly scanned or sensed for the first time |
-| `DUPLICATE_COVERAGE` | agent, n_cells | Cells recently covered by this or another drone (within `dup_window` steps) |
+| `DUPLICATE_COVERAGE` | agent, n_cells | Cells covered within `dup_window` steps by another drone, or by this drone more than one step ago. Overlap with the drone's own previous-step footprint is not counted, so normal flight is not penalized |
 | `VICTIM_DETECTED` | agent, victim_id, confidence, is_false_positive | Detection added to `pending` |
 | `VICTIM_REPORTED` | agent, victim_id, delay | REPORT delivers a true victim |
 | `FALSE_VICTIM_REPORTED` | agent | REPORT delivers a false positive |
