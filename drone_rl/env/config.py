@@ -45,6 +45,7 @@ class EnvConfig:
     false_positive_rate: float = 0.02
 
     # Hazards / scenario
+    hazard_mode: str = "both"  # "both" | "fire" | "flood"
     incident_density: float = 0.08
     fire_spread_rate: float = 0.05
     flood_spread_rate: float = 0.03
@@ -71,6 +72,8 @@ class EnvConfig:
     def validate(self) -> None:
         if self.n_drones > self.max_drones:
             raise ValueError("n_drones must be <= max_drones")
+        if self.hazard_mode not in ("both", "fire", "flood"):
+            raise ValueError("hazard_mode must be 'both', 'fire' or 'flood'")
         if self.n_stations < 1:
             raise ValueError("need at least one charging station")
         if self.grid_h * self.grid_w < self.n_stations + self.n_victims:

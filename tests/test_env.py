@@ -132,3 +132,32 @@ def test_report_flow_and_delay():
     rep = [e for e in info["drone_0"]["events"] if e["type"] == "VICTIM_REPORTED"]
     assert any(e["victim_id"] == 0 and e["delay"] >= 0 for e in rep)
     assert v.reported_step is not None
+
+
+@pytest.mark.parametrize("mode", ["both", "fire", "flood"])
+def test_hazard_mode(mode):
+    cfg = EnvConfig(hazard_mode=mode, max_steps=60)
+    for seed in range(0, 200, 7):
+        m = generate_map(cfg, seed)
+        assert not (m.fire & m.flood).any()
+        if mode == "fire":
+            assert m.fire.any() and not m.flood.any()
+        elif mode == "flood":
+            assert m.flood.any() and not m.fire.any()
+        else:
+            assert m.fire.any() and m.flood.any()
+    env = DroneEnv(cfg)
+    rng = np.random.default_rng(1)
+    obs, _ = env.reset(seed=3)
+    while env.agents:
+        obs, *_ = env.step(random_masked_action(rng, obs))
+    s = env.state_obj
+    if mode == "fire":
+        assert not s.flood.any()
+    if mode == "flood":
+        assert not s.fire.any()
+
+
+def test_bad_hazard_mode_rejected():
+    with pytest.raises(ValueError):
+        DroneEnv(EnvConfig(hazard_mode="lava"))

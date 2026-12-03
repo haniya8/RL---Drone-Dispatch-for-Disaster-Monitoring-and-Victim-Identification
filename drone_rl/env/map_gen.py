@@ -44,6 +44,15 @@ def _grow(rng, H, W, start, size, forbidden):
     return cells
 
 
+def _cluster(rng, H, W, size, forbidden):
+    """Grow a cluster from a random allowed start cell (never silently empty)."""
+    free = np.argwhere(~forbidden)
+    if len(free) == 0 or size <= 0:
+        return []
+    r, c = free[int(rng.integers(len(free)))]
+    return _grow(rng, H, W, (int(r), int(c)), size, forbidden)
+
+
 def _place_stations(rng, H, W, n):
     first = (int(rng.integers(H)), int(rng.integers(W)))
     stations = [first]
@@ -100,7 +109,15 @@ def generate_map(cfg, seed: int) -> MapSpec:
     n_inc = max(2, int(round(cfg.incident_density * sev * H * W)))
     flood = np.zeros((H, W), bool)
     fire = np.zeros((H, W), bool)
-    if family == "riverside":
+    mode = cfg.hazard_mode
+    if mode == "both":
+        n_fire = max(1, n_inc // 2)
+        n_flood = max(1, n_inc - n_fire)
+    elif mode == "fire":
+        n_fire, n_flood = n_inc, 0
+    else:  # "flood"
+        n_fire, n_flood = 0, n_inc
+    if family == "riverside" and n_flood > 0:
         vertical = bool(rng.integers(2))
         n_lines = H if vertical else W
         span = W if vertical else H
@@ -111,21 +128,16 @@ def generate_map(cfg, seed: int) -> MapSpec:
                 cell = (k, pos + w) if vertical else (pos + w, k)
                 if not near_station[cell]:
                     flood[cell] = True
-        n_fire = max(1, n_inc // 2)
-    else:
-        n_fire = max(1, n_inc // 2)
-        n_flood = max(1, n_inc - n_fire)
-        forb = near_station.copy()
-        start = (int(rng.integers(H)), int(rng.integers(W)))
-        for c in _grow(rng, H, W, start, n_flood, forb):
+    elif n_flood > 0:
+        for c in _cluster(rng, H, W, n_flood, near_station.copy()):
             flood[c] = True
     forb = near_station | flood
-    n_clusters = 2 if n_fire >= 4 else 1
-    for k in range(n_clusters):
-        size = n_fire // n_clusters + (1 if k < n_fire % n_clusters else 0)
-        start = (int(rng.integers(H)), int(rng.integers(W)))
-        for c in _grow(rng, H, W, start, size, forb):
-            fire[c] = True
+    if n_fire > 0:
+        n_clusters = 2 if n_fire >= 4 else 1
+        for k in range(n_clusters):
+            size = n_fire // n_clusters + (1 if k < n_fire % n_clusters else 0)
+            for c in _cluster(rng, H, W, size, forb):
+                fire[c] = True
     assert not (fire & flood).any()
 
     # --- victims (reachable and returnable within one battery charge) ------
