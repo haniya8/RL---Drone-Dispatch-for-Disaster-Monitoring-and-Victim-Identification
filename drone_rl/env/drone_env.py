@@ -17,7 +17,7 @@ from drone_rl.env.state import (ACTIVE, DEPLETED, MOVE_DELTAS, N_ACTIONS,
 from drone_rl.hazards import dynamics, sensing
 from drone_rl.obs_reward import observation
 from drone_rl.obs_reward.command_center import CommandCenter
-from drone_rl.obs_reward.masking import action_mask
+from drone_rl.obs_reward.masking import action_mask, is_low_battery
 from drone_rl.obs_reward.reward import compute_reward
 
 N_STATE_MAPS = 8
@@ -136,6 +136,8 @@ class DroneEnv(ParallelEnv):
                 cost = c.report_cost
             elif act == RECHARGE:
                 if s.stations[d.pos] and d.battery < c.battery_capacity:
+                    if is_low_battery(s, a):
+                        events.append({"type": "LOW_BATTERY_RETURN", "agent": a})
                     gain = min(c.recharge_rate, c.battery_capacity - d.battery)
                     d.battery += gain
                     events.append({"type": "RECHARGED", "agent": a, "amount": float(gain)})

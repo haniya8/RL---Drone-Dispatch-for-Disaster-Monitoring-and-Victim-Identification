@@ -1,20 +1,21 @@
-"""Action masking (env_spec.md section 3.1). Owner: Member 2."""
 from __future__ import annotations
-
 import numpy as np
+from drone_rl.env.state import ACTIVE, DEPLETED, N_ACTIONS, RECHARGE, REPORT, SCAN
 
-from drone_rl.env.state import (DEPLETED, N_ACTIONS, RECHARGE, REPORT, SCAN)
-
+LOW_BATTERY_FRAC: float = 0.25
 
 def action_mask(state, agent: str) -> np.ndarray:
-    """bool[7]; never all-False. Index 6 doubles as the idle no-op."""
+   
     cfg = state.cfg
     d = state.drones[agent]
     mask = np.zeros(N_ACTIONS, dtype=bool)
+
     if d.status == DEPLETED:
         mask[RECHARGE] = True
         return mask
+
     b = d.battery
+
     if b >= cfg.move_cost:
         mask[0:4] = True
     if b >= cfg.scan_cost:
@@ -24,5 +25,11 @@ def action_mask(state, agent: str) -> np.ndarray:
     if state.stations[d.pos] and b < cfg.battery_capacity:
         mask[RECHARGE] = True
     if not mask.any():
-        mask[RECHARGE] = True  # idle fallback
+        mask[RECHARGE] = True  
+
     return mask
+
+
+def is_low_battery(state, agent: str) -> bool:
+    d = state.drones[agent]
+    return d.battery <= LOW_BATTERY_FRAC * state.cfg.battery_capacity
