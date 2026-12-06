@@ -23,6 +23,8 @@ class MapSpec:
     fire: np.ndarray
     flood: np.ndarray
     victims: list
+    elevation: np.ndarray = None
+    wind: tuple = (0.0, 0.0)
 
 
 def _grow(rng, H, W, start, size, forbidden):
@@ -64,6 +66,23 @@ def _place_stations(rng, H, W, n):
         stations.append(pick)
         dist = np.minimum(dist, np.abs(rr - pick[0]) + np.abs(cc - pick[1]))
     return stations
+
+
+def _elevation(rng, H, W, flood):
+    """Smooth terrain height in [0,1] (bilinearly upsampled noise); flood basins sit low."""
+    coarse = rng.random((H // 6 + 2, W // 6 + 2))
+    r = np.linspace(0, coarse.shape[0] - 1.001, H)
+    c = np.linspace(0, coarse.shape[1] - 1.001, W)
+    r0, c0 = r.astype(int), c.astype(int)
+    fr, fc = (r - r0)[:, None], (c - c0)[None, :]
+    a = coarse[r0][:, c0]
+    b = coarse[r0][:, c0 + 1]
+    d = coarse[r0 + 1][:, c0]
+    e = coarse[r0 + 1][:, c0 + 1]
+    elev = a * (1 - fr) * (1 - fc) + b * (1 - fr) * fc + d * fr * (1 - fc) + e * fr * fc
+    elev = (elev - elev.min()) / max(1e-9, elev.max() - elev.min())
+    elev[flood] *= 0.3
+    return elev
 
 
 def generate_map(cfg, seed: int) -> MapSpec:
@@ -163,4 +182,9 @@ def generate_map(cfg, seed: int) -> MapSpec:
     order = rng.permutation(len(victims))
     victims = [victims[int(i)] for i in order]
 
-    return MapSpec(family, int(seed), terrain, stations, fire, flood, victims)
+    # separate stream: adding elevation/wind leaves existing maps unchanged
+    hrng = np.random.default_rng([int(seed), 2])
+    elevation = _elevation(hrng, H, W, flood)
+    ang = float(hrng.uniform(0, 2 * np.pi))
+    wind = (float(np.sin(ang)), float(np.cos(ang)))  # (drow, dcol)
+    return MapSpec(family, int(seed), terrain, stations, fire, flood, victims, elevation, wind)

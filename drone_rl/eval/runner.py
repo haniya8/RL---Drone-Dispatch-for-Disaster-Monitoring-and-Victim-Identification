@@ -21,9 +21,12 @@ def run_episode(env: DroneEnv, policy, seed: int,
     ``step_log``: per-step ``coverage_fraction`` / ``victims_reported`` for
     time-series plots. ``env.trajectory`` holds frames when ``cfg.record``.
     """
-    obs, _ = env.reset(seed=seed)
+    obs, reset_infos = env.reset(seed=seed)
+    if hasattr(policy, "configure"):
+        policy.configure(env.cfg)
     policy.reset(seed=seed)
-    event_log: list = []
+    # the initial sensing footprint is reported at reset; keep it so tallies are complete
+    event_log: list = list(next(iter(reset_infos.values())).get("events", []))
     step_log: list = []
     ep_return = 0.0
     steps = 0
@@ -41,7 +44,7 @@ def run_episode(env: DroneEnv, policy, seed: int,
             s = env.state_obj
             step_log.append({
                 "t": s.t,
-                "coverage_fraction": s.cc.coverage_fraction(),
+                "coverage_fraction": float((s.visit_step >= 0).mean()),
                 "victims_reported": sum(v.reported_step is not None
                                         for v in s.victims),
             })

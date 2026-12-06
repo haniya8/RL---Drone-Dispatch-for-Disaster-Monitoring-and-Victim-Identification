@@ -7,13 +7,15 @@ and the learned policy through one harness.
 from drone_rl.baselines.base import Policy
 from drone_rl.baselines.policies import (BASELINES, CoverageSweepPolicy,
                                           GreedyReporterPolicy, HeuristicPolicy,
-                                          RandomPolicy, make_baseline)
+                                          NearestUnexploredPolicy, RandomPolicy,
+                                          make_baseline)
 
 __all__ = [
     "Policy",
     "RandomPolicy",
     "GreedyReporterPolicy",
     "CoverageSweepPolicy",
+    "NearestUnexploredPolicy",
     "HeuristicPolicy",
     "BASELINES",
     "make_baseline",

@@ -58,6 +58,16 @@ class Policy(ABC):
 
     name: str = "policy"
 
+    def configure(self, cfg) -> None:
+        """Receive the task constants (grid size, battery, costs) of the env.
+
+        Called by the evaluation runner before every episode. Rule-based
+        baselines use it for things a designer would know in advance (for
+        example how far a drone can fly on one charge). It never exposes map
+        contents, so it does not give a baseline privileged information. A
+        learned policy can ignore it.
+        """
+
     def reset(self, seed: int | None = None) -> None:
         """Clear any per-episode internal state. Called once per episode."""
 
@@ -77,6 +87,49 @@ def masked_random(mask, rng: np.random.Generator) -> int:
     """Uniformly sample one valid action (mask is never all-False)."""
     choices = valid_actions(mask)
     return int(rng.choice(choices)) if choices else RECHARGE
+
+
+class BatteryManager:
+    """Distance-aware return-to-station logic with hysteresis.
+
+    A drone must head home when its battery cannot cover the trip to the nearest
+    station plus a safety margin. Once heading home it keeps going, and after
+    arriving it recharges to ``full`` before leaving again. Without that
+    hysteresis a drone tops up just past the trigger, wanders one step away and
+    turns back, so it never explores far from its station.
+    """
+
+    def __init__(self, margin: float = 4.0, full: float = 0.9):
+        self.margin = margin
+        self.full = full
+        self.cfg = None
+        self.returning: set = set()
+
+    def configure(self, cfg) -> None:
+        self.cfg = cfg
+
+    def reset(self) -> None:
+        self.returning = set()
+
+    def action(self, agent: str, vec, mask, rng: np.random.Generator):
+        """Return an action when the drone must go home or recharge, else ``None``."""
+        cfg = self.cfg
+        capacity = cfg.battery_capacity if cfg else 40.0
+        move_cost = cfg.move_cost if cfg else 1.0
+        span = (cfg.grid_h + cfg.grid_w) if cfg else 32
+        mask = np.asarray(mask).ravel()
+        dist = float(vec[VEC_STATION_DIST]) * span          # cells to the nearest station
+        battery = float(vec[VEC_BATTERY])
+        if battery < (dist * move_cost + self.margin) / capacity:
+            self.returning.add(agent)
+        if agent not in self.returning:
+            return None
+        if dist < 0.5:                                       # on a station
+            if battery < self.full and mask[RECHARGE]:
+                return RECHARGE
+            self.returning.discard(agent)
+            return None
+        return move_toward(vec[VEC_STATION_DROW], vec[VEC_STATION_DCOL], mask, rng)
 
 
 def move_toward(drow: float, dcol: float, mask, rng: np.random.Generator) -> int | None:
@@ -115,25 +168,27 @@ def _col_act(dcol: float):
 
 
 def stalest_neighbor_move(local: np.ndarray, mask, rng: np.random.Generator) -> int | None:
-    """Move toward the valid in-grid cell with the highest ``visit_age``.
+    """Move toward the nearest valid in-grid cell among those with the highest ``visit_age``.
 
-    This is the obs-only exploration signal: channel 11 is 1 for never-visited
-    cells and grows with staleness, so steering to its argmax spreads coverage.
+    Channel 11 is 1 for never-visited cells and grows with staleness, so steering to
+    its maximum spreads coverage. Many cells tie at the maximum, so ties are broken
+    by distance (nearest first) and then at random. Breaking ties by scan order
+    would send every drone toward the same corner of its window.
     """
     K = local.shape[-1]
     center = K // 2
     visit = local[CH_VISIT_AGE]
     valid = local[CH_VALID]
-    best, best_val = None, -1.0
-    for r in range(K):
-        for c in range(K):
-            if (r == center and c == center) or valid[r, c] < 0.5:
-                continue
-            if visit[r, c] > best_val:
-                best_val, best = visit[r, c], (r - center, c - center)
-    if best is None:
+    cells = [(r, c) for r in range(K) for c in range(K)
+             if not (r == center and c == center) and valid[r, c] >= 0.5]
+    if not cells:
         return None
-    return move_toward(best[0], best[1], mask, rng)
+    top = max(visit[r, c] for r, c in cells)
+    best = [(r, c) for r, c in cells if visit[r, c] >= top - 1e-6]
+    nearest = min(abs(r - center) + abs(c - center) for r, c in best)
+    best = [(r, c) for r, c in best if abs(r - center) + abs(c - center) == nearest]
+    r, c = best[int(rng.integers(len(best)))]
+    return move_toward(r - center, c - center, mask, rng)
 
 
 def strongest_victim_move(local: np.ndarray, mask, rng: np.random.Generator):

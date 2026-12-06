@@ -90,14 +90,17 @@ class DroneEnv(ParallelEnv):
             station_list=list(spec.stations), fire=spec.fire.copy(), flood=spec.flood.copy(),
             victims=[Victim(i, p) for i, p in enumerate(spec.victims)], drones=drones,
             visit_step=np.full((H, W), -1, np.int32), visit_agent=np.full((H, W), -1, np.int32),
-            cc=CommandCenter(H, W, c.refresh_age), events=[], battery_spent={a: 0.0 for a in drones})
+            cc=CommandCenter(H, W, c.refresh_age), events=[], battery_spent={a: 0.0 for a in drones},
+            burned=np.zeros((H, W), bool), elevation=spec.elevation, wind=spec.wind)
         self.agents = list(self.possible_agents)
         self.trajectory = []
         # initial sensing so drones start with a view of their surroundings
-        self._sense_phase(set(), [])
+        events = []
+        self.state_obj.events = events
+        self._sense_phase(set(), events)
         self._record()
         obs = {a: observation.build_obs(self.state_obj, a) for a in self.agents}
-        return obs, {a: {} for a in self.agents}
+        return obs, {a: {"events": events} for a in self.agents}
 
     def step(self, actions):
         s, c = self.state_obj, self.cfg

@@ -68,3 +68,7 @@ class State:
     cc: object  # CommandCenter
     events: list = field(default_factory=list)
     battery_spent: dict = field(default_factory=dict)
+    # hazard-model fields (set by reset; hazards.dynamics tolerates None for hand-built states)
+    burned: object = None  # bool HxW, cells that have burned out (cannot reignite)
+    elevation: object = None  # float HxW in [0,1]
+    wind: object = None  # unit vector (drow, dcol) the wind blows towards

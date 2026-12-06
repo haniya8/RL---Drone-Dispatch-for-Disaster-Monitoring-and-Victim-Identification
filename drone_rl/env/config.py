@@ -49,6 +49,15 @@ class EnvConfig:
     incident_density: float = 0.08
     fire_spread_rate: float = 0.05
     flood_spread_rate: float = 0.03
+    # fire: wind biases spread downwind, rubble burns more readily, roads act as firebreaks,
+    # and a burning cell burns out after about fire_burn_time steps (then cannot reignite)
+    wind_strength: float = 0.5
+    fire_burn_time: float = 40.0
+    fire_rubble_boost: float = 1.5
+    fire_road_damping: float = 0.4
+    # flood: water runs downhill (elevation field) and slowly recedes from high ground
+    flood_slope_gain: float = 6.0
+    flood_recede_rate: float = 0.04
     severity: float = 1.0
     victim_rubble_bias: float = 0.6
 

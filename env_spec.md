@@ -37,8 +37,10 @@ Notes:
 
 | Layer | Type | Meaning |
 |---|---|---|
-| `fire` | bool `HxW` | Burning cells. Spread is stochastic with rate `fire_spread_rate`. |
-| `flood` | bool `HxW` | Flooded cells. Spread is stochastic with rate `flood_spread_rate`. |
+| `fire` | bool `HxW` | Burning cells. Spreads to 4-neighbours at `fire_spread_rate * severity` per burning neighbour, scaled by fuel (rubble x`fire_rubble_boost`, blocked road x`fire_road_damping`) and wind (`1 + wind_strength * cos(angle to wind)`). A cell burns out after about `fire_burn_time` steps and joins `burned`; burned cells never reignite. |
+| `flood` | bool `HxW` | Flooded cells. Spreads at `flood_spread_rate * severity`, scaled by `1 + flood_slope_gain * (src_elev - dst_elev)` (water runs downhill). Recedes with probability `flood_recede_rate * elevation` per step. |
+| `burned` | bool `HxW` | Cells that have burned out. Internal to the dynamics; not observed. |
+| `elevation` | float `HxW` in [0,1] | Smooth height field from the map generator (separate RNG stream `[seed, 2]`, so existing maps are unchanged); initial flood basins are low. `wind` is a unit vector drawn from the same stream. Neither is observed. |
 
 **Mutual exclusion [DECISION]:** a cell can never be both on fire and flooded. Flood wins: fire cannot spread into a flooded cell, and when flood spreads into a burning cell the fire is extinguished. The generator never places both in one cell, and Member 4's `hazards.step` enforces the rule every step. Hazards also never spread into charging-station cells, so stations stay safe. Fire or flood can still overlap with terrain, for example a flooded `BLOCKED_ROAD` or a burning `RUBBLE` cell. Victims can sit in any of these cells.
 
@@ -120,6 +122,8 @@ Proposed behaviour (Member 4 owns the exact model):
 - **Passive sensing** every step with radius `sense_radius_passive = 1` and lower confidence.
 - **SCAN** uses radius `sense_radius_scan = 2` with higher confidence.
 - The probability of detecting a victim falls with distance and with occlusion (`RUBBLE` cells reduce it). A false-positive rate `false_positive_rate` produces occasional spurious victim candidates.
+
+Default model (`drone_rl/hazards/sensing.py`): two independent sensors, visual and thermal. A target is detected with `q * dist_factor * (1 - (1-pv)(1-pt))`, where `q` is `detect_prob_scan` or `detect_prob_passive`. Visual favours fire, flood and terrain; thermal favours people and fire. Rubble over a victim hides it from the camera and blunts thermal contrast (scaled by `rubble_occlusion`); smoke from fire within 2 cells degrades the camera on non-fire targets and within 1 cell the thermal contrast of victims. Confidence rises with detection probability. False positives are more frequent near fire. Locations carry no noise. Known limitation: the command center never learns that a hazard has ended (burnout, flood recession), so its map of a dynamic hazard can show cells that are no longer hazardous.
 - Confidence is a float in `[0,1]`.
 
 The env then does:
@@ -267,7 +271,10 @@ All in a YAML file, loaded into a dataclass `EnvConfig`. **Defaults for the base
 | `reward_weights` | `{}` | Overrides entries of the default table `W` in `obs_reward/reward.py`, for reward ablations. Unknown keys raise an error |
 | `low_battery_frac` | 0.25 | At or below this battery fraction a drone is low; recharging then emits `LOW_BATTERY_RETURN` |
 | `incident_density` | 0.08 | Fraction of cells that are initial hazards |
-| `fire_spread_rate`, `flood_spread_rate` | 0.05, 0.03 | Per-step per-neighbor probability (Member 4 defines exactly) |
+| `fire_spread_rate`, `flood_spread_rate` | 0.05, 0.03 | Per-step per-neighbor probability, scaled by `severity` |
+| `wind_strength`, `fire_burn_time` | 0.5, 40 | Downwind bias; mean steps a cell burns |
+| `fire_rubble_boost`, `fire_road_damping` | 1.5, 0.4 | Fuel multipliers by terrain |
+| `flood_slope_gain`, `flood_recede_rate` | 6.0, 0.04 | Downhill bias; recession scaled by elevation |
 | `severity` | 1.0 | Scalar multiplier on density and spread rates (for the "moderate change in severity" tests) |
 | `victim_rubble_bias` | 0.6 | |
 | `dup_window` | 10 | |
@@ -327,7 +334,7 @@ drone_rl/
 - `obs, rewards, terminations, truncations, infos = env.step(actions)` where each is a dict keyed by agent name (`drone_0`, ...)
 - `env.state()` for the critic
 - `env.agents`, `env.possible_agents`, `observation_space(agent)`, `action_space(agent)`
-- `infos[agent]["events"]` holds that step's events. A `DEPLETED` drone stays in the agent list (a masked no-op) until the episode ends, so the batch dimension stays constant.
+- `infos[agent]["events"]` holds that step's events. `reset()` also returns `infos[agent]["events"]`, holding the events from the initial sensing footprint, so event tallies are complete. A `DEPLETED` drone stays in the agent list (a masked no-op) until the episode ends, so the batch dimension stays constant.
 - Termination: `max_steps` reached (**truncation**) or all drones `DEPLETED` (**termination**). **[DECISION]** There is also an optional flag `end_when_all_reported` (default false).
 
 ### Tests M1 will ship
