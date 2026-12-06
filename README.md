@@ -46,6 +46,36 @@ trained agent evaluates through the same harness with no changes. From the shell
 python -m drone_rl.eval --split test --seeds 30 --plots out/ --replay out/run.gif
 ```
 
+### Training (Member 3, MAPPO)
+
+MAPPO with a shared actor and a centralized critic (CTDE). Needs PyTorch
+(`pip install torch --index-url https://download.pytorch.org/whl/cpu` for a CPU
+build). Device-agnostic — CPU for local smoke tests, GPU on Colab for the long
+run.
+
+```bash
+python -m drone_rl.training.train --config configs/train_small.yaml
+# quick local smoke run:
+python -m drone_rl.training.train --total-env-steps 2048 --device cpu --log-dir runs/smoke
+```
+
+Metrics stream to `<log_dir>/metrics.csv`; checkpoints to `<log_dir>/*.pt`.
+Evaluate a checkpoint through the Member 4 harness (same interface as baselines):
+
+```python
+from drone_rl.training import MappoPolicy
+from drone_rl.eval import compare
+from drone_rl.baselines import make_baseline
+
+env = DroneEnv(cfg)
+trained = MappoPolicy.from_checkpoint("runs/mappo_small/final.pt", env)
+res = compare(cfg, {"mappo": trained, "heuristic": make_baseline("heuristic")},
+              seeds=list(range(2000, 2030)))
+```
+
+For the long run on Colab (GPU, checkpoints to Drive) see
+[notebooks/colab_train.ipynb](notebooks/colab_train.ipynb).
+
 ## Layout
 
 | Path | Owner | Contents |
@@ -53,8 +83,8 @@ python -m drone_rl.eval --split test --seeds 30 --plots out/ --replay out/run.gi
 | `drone_rl/env/` | Member 1 | environment, config, map generator, state |
 | `drone_rl/obs_reward/` | Member 2 | command center, observation builder, masking, reward |
 | `drone_rl/hazards/` | Member 4 | fire/flood dynamics, sensing model |
-| `drone_rl/training/` | Member 3 | MAPPO, configs, logging (to be added) |
-| `drone_rl/baselines/` | Member 4 | random / coverage / nearest / heuristic baselines (+ greedy) |
+| `drone_rl/training/` | Member 3 | MAPPO (shared actor, centralized critic), configs, CSV logging, checkpoints |
+| `drone_rl/baselines/` | Member 4 | random / greedy / nearest / coverage / heuristic policies |
 | `drone_rl/eval/` | Member 4 | metrics, runner, seeds/OOD, plots, replay |
 | `configs/` | shared | small / medium / large presets |
 | `tests/` | shared | API, determinism, invariants |
