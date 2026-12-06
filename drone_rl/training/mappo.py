@@ -16,6 +16,27 @@ from drone_rl.training.config import TrainConfig
 from drone_rl.training.networks import Actor, Critic
 
 
+class RunningMeanStd:
+    """Running mean/variance (Chan et al. parallel update) for return normalization."""
+
+    def __init__(self):
+        self.mean, self.var, self.count = 0.0, 1.0, 1e-4
+
+    def update(self, x) -> None:
+        x = np.asarray(x, np.float64)
+        bm, bv, bc = x.mean(), x.var(), x.size
+        delta = bm - self.mean
+        tot = self.count + bc
+        self.mean += delta * bc / tot
+        m2 = self.var * self.count + bv * bc + delta ** 2 * self.count * bc / tot
+        self.var = m2 / tot
+        self.count = tot
+
+    @property
+    def std(self) -> float:
+        return float(np.sqrt(self.var) + 1e-8)
+
+
 def resolve_device(name: str) -> torch.device:
     if name == "auto":
         name = "cuda" if torch.cuda.is_available() else "cpu"
@@ -36,6 +57,9 @@ class MAPPO:
         n_actions = env.action_space(a0).n
         state_dim = env.state_space.shape[0]  # fixed per config, no reset needed
         self.n_actions = n_actions
+        # critic outputs are in normalized-return units when normalize_returns is on;
+        # act()/value_of() always hand back values in raw (reward) units
+        self.ret_rms = RunningMeanStd()
 
         self.actor = Actor(c, k, vec_dim, n_actions, tcfg.actor_hidden).to(self.device)
         self.critic = Critic(state_dim, tcfg.critic_hidden).to(self.device)
@@ -54,6 +78,16 @@ class MAPPO:
     def state_to_tensor(self, state_vec: np.ndarray) -> torch.Tensor:
         return torch.as_tensor(state_vec, dtype=torch.float32, device=self.device)
 
+    def _denorm(self, v: torch.Tensor) -> torch.Tensor:
+        if not self.tcfg.normalize_returns:
+            return v
+        return v * self.ret_rms.std + self.ret_rms.mean
+
+    def _norm(self, x: torch.Tensor) -> torch.Tensor:
+        if not self.tcfg.normalize_returns:
+            return x
+        return (x - self.ret_rms.mean) / self.ret_rms.std
+
     # --- acting (rollout collection) --------------------------------------
     @torch.no_grad()
     def act(self, obs: dict, state_vec: np.ndarray, deterministic: bool = False):
@@ -61,13 +95,13 @@ class MAPPO:
         dist = self.actor.distribution(local, vec, mask)
         action = dist.probs.argmax(-1) if deterministic else dist.sample()
         logprob = dist.log_prob(action)
-        value = self.critic(self.state_to_tensor(state_vec).unsqueeze(0)).squeeze(0)
+        value = self._denorm(self.critic(self.state_to_tensor(state_vec).unsqueeze(0)).squeeze(0))
         actions = {a: int(action[i].item()) for i, a in enumerate(self.agents)}
         return actions, action, logprob, value
 
     @torch.no_grad()
     def value_of(self, state_vec: np.ndarray) -> torch.Tensor:
-        return self.critic(self.state_to_tensor(state_vec).unsqueeze(0)).squeeze(0)
+        return self._denorm(self.critic(self.state_to_tensor(state_vec).unsqueeze(0)).squeeze(0))
 
     # --- PPO update --------------------------------------------------------
     def update(self, batch: dict) -> dict:
@@ -82,6 +116,12 @@ class MAPPO:
         old_val = batch["values"]     # [T]
         state = batch["state"]        # [T, state_dim]
         T = local.shape[0]
+
+        # critic targets live in normalized units so value clipping (clip_eps) is meaningful
+        if tc.normalize_returns:
+            self.ret_rms.update(ret.cpu().numpy())
+        ret_n = self._norm(ret)
+        old_val_n = self._norm(old_val)
 
         adv = (adv - adv.mean()) / (adv.std() + 1e-8)
         idx = np.arange(T)
@@ -115,12 +155,12 @@ class MAPPO:
 
                 new_val = self.critic(state[sl])
                 if tc.value_clip:
-                    v_clipped = old_val[sl] + torch.clamp(
-                        new_val - old_val[sl], -tc.clip_eps, tc.clip_eps)
-                    v_loss = torch.max((new_val - ret[sl]) ** 2,
-                                       (v_clipped - ret[sl]) ** 2).mean()
+                    v_clipped = old_val_n[sl] + torch.clamp(
+                        new_val - old_val_n[sl], -tc.clip_eps, tc.clip_eps)
+                    v_loss = torch.max((new_val - ret_n[sl]) ** 2,
+                                       (v_clipped - ret_n[sl]) ** 2).mean()
                 else:
-                    v_loss = ((new_val - ret[sl]) ** 2).mean()
+                    v_loss = ((new_val - ret_n[sl]) ** 2).mean()
 
                 loss = policy_loss + tc.value_coef * v_loss - tc.entropy_coef * entropy
                 self.opt.zero_grad()
@@ -150,6 +190,7 @@ class MAPPO:
             "actor": self.actor.state_dict(),
             "critic": self.critic.state_dict(),
             "opt": self.opt.state_dict(),
+            "ret_rms": (self.ret_rms.mean, self.ret_rms.var, self.ret_rms.count),
             "tcfg": self.tcfg.__dict__,
             **(extra or {}),
         }, path)
@@ -158,6 +199,8 @@ class MAPPO:
         ckpt = torch.load(path, map_location=self.device, weights_only=False)
         self.actor.load_state_dict(ckpt["actor"])
         self.critic.load_state_dict(ckpt["critic"])
+        if "ret_rms" in ckpt:
+            self.ret_rms.mean, self.ret_rms.var, self.ret_rms.count = ckpt["ret_rms"]
         if load_opt and "opt" in ckpt:
             self.opt.load_state_dict(ckpt["opt"])
         return ckpt

@@ -22,7 +22,8 @@ class TrainConfig:
     entropy_coef: float = 0.01
     max_grad_norm: float = 0.5
     lr: float = 3e-4
-    value_clip: bool = True
+    value_clip: bool = True           # clip critic updates (in normalized-return units)
+    normalize_returns: bool = True    # scale critic targets by running return mean/std
 
     # networks
     actor_hidden: int = 128
