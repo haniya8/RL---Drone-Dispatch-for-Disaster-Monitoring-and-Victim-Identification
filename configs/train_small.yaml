@@ -1,0 +1,27 @@
+# MAPPO training preset for the small env (env_spec.md section 11).
+# Member 3. Pair with configs/small.yaml via --env-config if desired.
+env_config: null          # null = built-in EnvConfig default (small)
+
+total_env_steps: 1000000
+rollout_steps: 256
+epochs: 4
+minibatches: 4
+gamma: 0.99
+gae_lambda: 0.95
+clip_eps: 0.2
+value_coef: 0.5
+entropy_coef: 0.01
+max_grad_norm: 0.5
+lr: 0.0003
+value_clip: true
+
+actor_hidden: 128
+critic_hidden: 256
+
+seed: 0
+device: auto
+log_dir: runs/mappo_small
+log_interval: 1
+checkpoint_interval: 50
+eval_interval: 100
+eval_seeds: 10
