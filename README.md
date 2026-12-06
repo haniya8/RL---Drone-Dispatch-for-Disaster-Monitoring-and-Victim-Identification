@@ -28,6 +28,24 @@ env.state()                            # fixed-size global vector for the centra
 Each agent's observation is `{"local": (12,7,7), "vec": (8,), "action_mask": (7,)}`; sample
 actions only where `action_mask == 1`.
 
+### Baselines and evaluation (Member 4)
+
+```python
+from drone_rl.baselines import make_baseline      # random | greedy | coverage | heuristic
+from drone_rl.eval import compare, aggregate, format_table, val
+
+pols = {n: make_baseline(n) for n in ("random", "heuristic")}
+res = compare(cfg, pols, seeds=val(20))           # policy-agnostic runner
+print(format_table({n: res[n]["aggregate"] for n in res}))
+```
+
+Every policy implements one `act(observations) -> actions` method, so Member 3's
+trained agent evaluates through the same harness with no changes. From the shell:
+
+```bash
+python -m drone_rl.eval --split test --seeds 30 --plots out/ --replay out/run.gif
+```
+
 ## Layout
 
 | Path | Owner | Contents |
@@ -36,7 +54,8 @@ actions only where `action_mask == 1`.
 | `drone_rl/obs_reward/` | Member 2 | command center, observation builder, masking, reward |
 | `drone_rl/hazards/` | Member 4 | fire/flood dynamics, sensing model |
 | `drone_rl/training/` | Member 3 | MAPPO, configs, logging (to be added) |
-| `drone_rl/baselines/`, `drone_rl/eval/` | Member 4 | baselines, metrics, plots, replay (to be added) |
+| `drone_rl/baselines/` | Member 4 | random / greedy / coverage / heuristic policies |
+| `drone_rl/eval/` | Member 4 | metrics, runner, seeds/OOD, plots, replay |
 | `configs/` | shared | small / medium / large presets |
 | `tests/` | shared | API, determinism, invariants |
 
