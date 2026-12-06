@@ -59,8 +59,7 @@ python -m drone_rl.eval --split test --seeds 30 --plots out/ --replay out/run.gi
 | `configs/` | shared | small / medium / large presets |
 | `tests/` | shared | API, determinism, invariants |
 
-The hazards, sensing, observation, masking, reward and command-center modules currently hold
-simple working defaults. Owners may replace them as long as the function signatures in
+The hazard dynamics (wind- and terrain-driven fire with burnout, slope-driven flood with recession) and the visual/thermal sensing model live in `drone_rl/hazards/`. The observation, masking, reward and command-center modules are Member 2's. Owners may replace them as long as the function signatures in
 `env_spec.md` section 13 are kept.
 
 ## Workflow
