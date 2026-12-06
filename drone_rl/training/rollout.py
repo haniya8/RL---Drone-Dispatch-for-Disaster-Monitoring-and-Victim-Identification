@@ -68,8 +68,14 @@ class RolloutWorker:
 
             nobs, rewards, terms, truncs, _ = self.env.step(act_dict)
             r = float(sum(rewards.values()))
-            done = all(terms.values()) or all(truncs.values())
-            team_rewards.append(r)
+            terminated = all(terms.values())
+            done = terminated or all(truncs.values())
+            if done and not terminated:
+                # time-limit truncation is not a real terminal: bootstrap from the final state
+                train_r = r + self.tcfg.gamma * float(self.learner.value_of(self.env.state()).item())
+            else:
+                train_r = r
+            team_rewards.append(train_r)
             dones.append(1.0 if done else 0.0)
 
             self._ep_return += r

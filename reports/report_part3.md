@@ -3,7 +3,7 @@
 **Files:** `drone_rl/training/{networks,config,mappo,rollout,train,policy}.py`, `configs/train_small.yaml`, `notebooks/colab_train.ipynb`
 **Spec reference:** `env_spec.md` §1 (MAPPO), §3.1 (masking), §8.4–8.5 (actor/critic inputs), §12 (seeds)
 **Depends on:** Member 1 (env API, `state()`), Member 2 (obs/mask/reward), Member 4 (`drone_rl.eval` for the eval hook).
-**Status:** complete; 6 smoke tests in `tests/test_part3.py` pass (120 total). Trained via CPU locally; long runs on Colab GPU.
+**Status:** implementation complete and reviewed; the full 1M-step run is still to do (Colab). Smoke tests in `tests/test_part3.py` and review-regression tests in `tests/test_member3_fixes.py`.
 
 ---
 
@@ -43,6 +43,12 @@ advantage. This is a deliberate design choice, noted here for the team.
 ## 3. PPO update details
 
 - Advantages: GAE(`γ=0.99, λ=0.95`), normalised per rollout.
+- Critic targets are scaled by a running mean/std of the returns (`normalize_returns`), so the
+  value clip (`clip_eps`) acts in normalized units. Without this the clip of 0.2 is tiny
+  against returns in the tens and the critic barely moves. In a 40k-step comparison (single
+  seed) the last-30-update training return was 43 with normalization and 28 without.
+- Episodes that end at the time limit are bootstrapped from the value of the final state
+  (truncation is not a real terminal); only genuine termination cuts the return.
 - Clipped surrogate objective (`clip_eps=0.2`), clipped value loss, entropy
   bonus (`0.01`), gradient-norm clip (`0.5`), Adam (`lr=3e-4`).
 - Minibatching is **step-major**: each sampled step contributes its `n_agents`
@@ -87,12 +93,15 @@ saves checkpoints to Google Drive.
 
 ## 7. Smoke-test evidence
 
-An 8-update CPU run (`2048` env steps) showed entropy falling `1.59 → 1.38` with
-small, stable KL — the learning signal is present and updates are well-behaved.
-Convergence to a competent policy needs the full run (≈1e6 steps).
+A 40,000-step CPU run (156 updates, about 4.5 minutes at about 150 env steps/s) on the small
+preset raised the mean training-episode return from about -10 (first 30 updates) to about 43
+(last 30), against about 18 for a random policy on validation seeds. This is a single seed
+and a very short run: it shows the learning signal is present, not that the policy is good.
+The greedy (argmax) policy after 40k steps was still worse than random (all drones
+depleted), so convergence needs the full run (about 1e6 steps, roughly 2 hours on CPU).
 
 ## 8. Remaining / next
 
 - Full training run on Colab and reporting test-seed + OOD results via Member 4.
-- Optional: learning-rate annealing, reward/return normalisation, and a
-  recurrent actor if partial observability proves limiting.
+- Optional: learning-rate annealing, entropy decay, and a recurrent actor if partial
+  observability proves limiting.
