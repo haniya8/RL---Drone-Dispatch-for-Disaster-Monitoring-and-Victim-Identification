@@ -12,7 +12,6 @@ from drone_rl import DroneEnv, EnvConfig
 from drone_rl.env.state import ACTIVE, DEPLETED, KINDS, Detection, Drone, Victim
 from drone_rl.obs_reward.command_center import CommandCenter, _DYNAMIC, _STATIC
 from drone_rl.obs_reward.masking import (
-    LOW_BATTERY_FRAC,
     action_mask,
     is_low_battery,
 )
@@ -304,9 +303,9 @@ class TestMasking:
         env = _make_env(seed=0)
         env.reset(seed=0)
         s = env.state_obj
-        s.drones["drone_0"].battery = LOW_BATTERY_FRAC * s.cfg.battery_capacity
+        s.drones["drone_0"].battery = s.cfg.low_battery_frac * s.cfg.battery_capacity
         assert is_low_battery(s, "drone_0")
-        s.drones["drone_0"].battery = LOW_BATTERY_FRAC * s.cfg.battery_capacity + 0.1
+        s.drones["drone_0"].battery = s.cfg.low_battery_frac * s.cfg.battery_capacity + 0.1
         assert not is_low_battery(s, "drone_0")
 
     def test_mask_shape_and_dtype(self):
@@ -431,13 +430,17 @@ class TestObservation:
 
 class TestReward:
 
-    def _stub_state(self, n_agents=3):
+    def _stub_state(self, n_agents=3, n_victims=0, detected=True):
+        from types import SimpleNamespace
 
-        class FakeState:
-            drones = {f"drone_{i}": None for i in range(n_agents)}
-            battery_spent = {a: 0.0 for a in drones}
-
-        return FakeState()
+        names = [f"drone_{i}" for i in range(n_agents)]
+        return SimpleNamespace(
+            cfg=EnvConfig(),
+            drones={a: SimpleNamespace(status=ACTIVE, pending=[]) for a in names},
+            battery_spent={a: 0.0 for a in names},
+            victims=[SimpleNamespace(detected_step=0 if detected else None)
+                     for _ in range(n_victims)],
+        )
 
     def test_no_events_zero_reward(self):
         s = self._stub_state()
@@ -583,7 +586,7 @@ class TestLowBatteryIntegration:
         cfg = s.cfg
         station = s.station_list[0]
         s.drones["drone_0"].pos = station
-        s.drones["drone_0"].battery = LOW_BATTERY_FRAC * cfg.battery_capacity - 0.1
+        s.drones["drone_0"].battery = cfg.low_battery_frac * cfg.battery_capacity - 0.1
         acts = {a: 6 for a in env.possible_agents}   
         _, _, _, _, info = env.step(acts)
         events = info["drone_0"]["events"]
@@ -598,7 +601,7 @@ class TestLowBatteryIntegration:
         station = s.station_list[0]
         s.drones["drone_0"].pos = station
         # Set battery just above the threshold
-        s.drones["drone_0"].battery = LOW_BATTERY_FRAC * cfg.battery_capacity + 1.0
+        s.drones["drone_0"].battery = cfg.low_battery_frac * cfg.battery_capacity + 1.0
         acts = {a: 6 for a in env.possible_agents}
         _, _, _, _, info = env.step(acts)
         events = info["drone_0"]["events"]
@@ -612,7 +615,7 @@ class TestLowBatteryIntegration:
         cfg = s.cfg
         station = s.station_list[0]
         s.drones["drone_0"].pos = station
-        s.drones["drone_0"].battery = LOW_BATTERY_FRAC * cfg.battery_capacity * 0.5
+        s.drones["drone_0"].battery = cfg.low_battery_frac * cfg.battery_capacity * 0.5
         acts = {"drone_0": 6}  
         _, rewards, _, _, info = env.step(acts)
         assert any(e["type"] == "LOW_BATTERY_RETURN" for e in info["drone_0"]["events"])

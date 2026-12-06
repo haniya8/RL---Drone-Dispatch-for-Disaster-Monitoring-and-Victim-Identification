@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import dataclasses
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 # Fixed seed split (env_spec.md section 12). Never change.
 TRAIN_SEEDS = (0, 999)
@@ -34,7 +34,7 @@ class EnvConfig:
     state_grid: int = 16
     age_norm: float = 50.0
     refresh_age: int = 20  # fire/flood info older than this may be re-reported
-    dup_window: int = 10
+    dup_window: int = 10    # how recent a visit has to be for flying over a cell again to count as duplicate coverage.
 
     # Sensing (Member 4 may replace the model)
     sense_radius_passive: int = 1
@@ -51,6 +51,11 @@ class EnvConfig:
     flood_spread_rate: float = 0.03
     severity: float = 1.0
     victim_rubble_bias: float = 0.6
+
+    # Reward (Member 2). reward_weights overrides entries of
+    # drone_rl.obs_reward.reward.W, e.g. {"duplicate_cell": 0.0} for ablations.
+    reward_weights: dict = field(default_factory=dict)
+    low_battery_frac: float = 0.25  # at or below this battery fraction a drone counts as low
 
     # Misc
     seed: int = 0

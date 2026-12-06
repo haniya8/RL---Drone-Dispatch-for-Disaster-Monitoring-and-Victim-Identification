@@ -23,9 +23,10 @@ _STATIC = ("blocked_road", "rubble")
 
 class CommandCenter:
 
-    def __init__(self, H: int, W: int) -> None:
+    def __init__(self, H: int, W: int, refresh_age: int = 20) -> None:
         self._H = H
         self._W = W
+        self.refresh_age = refresh_age
 
         self.known: dict[str, np.ndarray] = {
             k: np.zeros((H, W), np.float32) for k in KINDS
@@ -153,14 +154,16 @@ class CommandCenter:
             return float("nan")
         return float(np.mean(self._victim_delays))
 
-    def stale_dynamic_cell_count(self, state, current_step: int) -> int:
-        refresh_age = state.cfg.refresh_age
+    def _stale_count(self, current_step: int, refresh_age: int) -> int:
         total = 0
         for kind in _DYNAMIC:
             known_mask = self.known[kind] > 0
             ages = current_step - self.last_report[kind]
             total += int(((ages >= refresh_age) & known_mask).sum())
         return total
+
+    def stale_dynamic_cell_count(self, state, current_step: int) -> int:
+        return self._stale_count(current_step, state.cfg.refresh_age)
 
     def hazard_report_counts(self) -> dict:
         counts: dict[str, dict] = {
@@ -182,8 +185,5 @@ class CommandCenter:
             "cc/false_positives": self.false_positives_reported,
             "cc/coverage_fraction": self.coverage_fraction(),
             "cc/total_hazard_reports": len(self._hazard_reports),
-            "cc/stale_dynamic_cells": self.stale_dynamic_cell_count(
-                type("S", (), {"cfg": type("C", (), {"refresh_age": 20})()})(),
-                current_step,
-            ),
+            "cc/stale_dynamic_cells": self._stale_count(current_step, self.refresh_age),
         }
