@@ -94,10 +94,12 @@ class DroneEnv(ParallelEnv):
         self.agents = list(self.possible_agents)
         self.trajectory = []
         # initial sensing so drones start with a view of their surroundings
-        self._sense_phase(set(), [])
+        events = []
+        self.state_obj.events = events
+        self._sense_phase(set(), events)
         self._record()
         obs = {a: observation.build_obs(self.state_obj, a) for a in self.agents}
-        return obs, {a: {} for a in self.agents}
+        return obs, {a: {"events": events} for a in self.agents}
 
     def step(self, actions):
         s, c = self.state_obj, self.cfg

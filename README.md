@@ -31,7 +31,7 @@ actions only where `action_mask == 1`.
 ### Baselines and evaluation (Member 4)
 
 ```python
-from drone_rl.baselines import make_baseline      # random | greedy | coverage | heuristic
+from drone_rl.baselines import make_baseline      # random | greedy | coverage | nearest | heuristic
 from drone_rl.eval import compare, aggregate, format_table, val
 
 pols = {n: make_baseline(n) for n in ("random", "heuristic")}
@@ -54,7 +54,7 @@ python -m drone_rl.eval --split test --seeds 30 --plots out/ --replay out/run.gi
 | `drone_rl/obs_reward/` | Member 2 | command center, observation builder, masking, reward |
 | `drone_rl/hazards/` | Member 4 | fire/flood dynamics, sensing model |
 | `drone_rl/training/` | Member 3 | MAPPO, configs, logging (to be added) |
-| `drone_rl/baselines/` | Member 4 | random / greedy / coverage / heuristic policies |
+| `drone_rl/baselines/` | Member 4 | random / coverage / nearest / heuristic baselines (+ greedy) |
 | `drone_rl/eval/` | Member 4 | metrics, runner, seeds/OOD, plots, replay |
 | `configs/` | shared | small / medium / large presets |
 | `tests/` | shared | API, determinism, invariants |

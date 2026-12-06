@@ -39,7 +39,14 @@ def episode_metrics(env, event_log: list, steps: int,
     m["victim_report_rate"] = float(cc_sum["cc/victim_report_rate"])
     m["mean_victim_delay"] = float(cc_sum["cc/mean_victim_delay"])
     m["false_positives_reported"] = float(cc_sum["cc/false_positives"])
-    m["coverage_fraction"] = float(cc_sum["cc/coverage_fraction"])
+    # Area covered = fraction of cells any drone has sensed. (The command center's own
+    # figure counts only cells with a *report* on them, which is a different quantity.)
+    m["coverage_fraction"] = float((s.visit_step >= 0).mean())
+    m["reported_fraction"] = float(cc_sum["cc/coverage_fraction"])
+    m["victims_detected"] = float(sum(v.detected_step is not None for v in s.victims))
+    first = [v.reported_step for v in s.victims if v.reported_step is not None]
+    # censored at the time limit when no victim was reported, so it can be averaged
+    m["time_to_first_victim_report"] = float(min(first)) if first else float(s.cfg.max_steps)
     m["total_hazard_reports"] = float(cc_sum["cc/total_hazard_reports"])
     m["stale_dynamic_cells"] = float(cc.stale_dynamic_cell_count(s, s.t))
 
@@ -55,6 +62,7 @@ def episode_metrics(env, event_log: list, steps: int,
             counts["duplicate_coverage"] += 1
             dup_cells += int(e.get("n_cells", 0))
         elif t == "VICTIM_DETECTED":
+            # detection *events*: a victim seen by k drones counts k times (see victims_detected)
             if e.get("is_false_positive"):
                 counts["false_victim_detected"] += 1
             else:
@@ -79,6 +87,15 @@ def episode_metrics(env, event_log: list, steps: int,
             counts["recharged"] += 1
     for k, v in counts.items():
         m[k] = float(v)
+
+    # --- hazard reporting delay and battery usage ---------------------------
+    new_delays = [e["delay"] for e in event_log
+                  if e.get("type") == "HAZARD_REPORTED" and not e.get("is_update")]
+    m["mean_hazard_report_delay"] = float(np.mean(new_delays)) if new_delays else math.nan
+    recharged = sum(float(e.get("amount", 0.0)) for e in event_log
+                    if e.get("type") == "RECHARGED")
+    m["battery_used"] = float(sum(s.cfg.battery_capacity - d.battery
+                                  for d in s.drones.values()) + recharged)
 
     # --- derived efficiency signals ----------------------------------------
     m["new_cells"] = float(new_cells)
@@ -129,9 +146,10 @@ def format_table(results: dict, keys: list[str] | None = None) -> str:
     if not names:
         return "(no results)"
     if keys is None:
-        keys = ["victim_report_rate", "mean_victim_delay", "coverage_fraction",
-                "duplicate_ratio", "false_positives_reported", "collision",
-                "drones_depleted", "return"]
+        keys = ["victim_report_rate", "victims_detected", "time_to_first_victim_report",
+                "mean_victim_delay", "coverage_fraction", "mean_hazard_report_delay",
+                "duplicate_ratio", "battery_used", "false_positives_reported",
+                "collision", "drones_depleted", "return"]
     keys = [k for k in keys if any(k in results[n] for n in names)]
     w = max(len(k) for k in keys) + 2
     head = "metric".ljust(w) + "".join(n.rjust(14) for n in names)

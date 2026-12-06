@@ -120,6 +120,7 @@ Proposed behaviour (Member 4 owns the exact model):
 - **Passive sensing** every step with radius `sense_radius_passive = 1` and lower confidence.
 - **SCAN** uses radius `sense_radius_scan = 2` with higher confidence.
 - The probability of detecting a victim falls with distance and with occlusion (`RUBBLE` cells reduce it). A false-positive rate `false_positive_rate` produces occasional spurious victim candidates.
+
 - Confidence is a float in `[0,1]`.
 
 The env then does:
@@ -327,7 +328,7 @@ drone_rl/
 - `obs, rewards, terminations, truncations, infos = env.step(actions)` where each is a dict keyed by agent name (`drone_0`, ...)
 - `env.state()` for the critic
 - `env.agents`, `env.possible_agents`, `observation_space(agent)`, `action_space(agent)`
-- `infos[agent]["events"]` holds that step's events. A `DEPLETED` drone stays in the agent list (a masked no-op) until the episode ends, so the batch dimension stays constant.
+- `infos[agent]["events"]` holds that step's events. `reset()` also returns `infos[agent]["events"]`, holding the events from the initial sensing footprint, so event tallies are complete. A `DEPLETED` drone stays in the agent list (a masked no-op) until the episode ends, so the batch dimension stays constant.
 - Termination: `max_steps` reached (**truncation**) or all drones `DEPLETED` (**termination**). **[DECISION]** There is also an optional flag `end_when_all_reported` (default false).
 
 ### Tests M1 will ship

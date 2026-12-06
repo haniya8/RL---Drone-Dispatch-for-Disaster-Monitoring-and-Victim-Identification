@@ -60,8 +60,8 @@ def plot_time_series(step_logs: dict, key: str = "coverage_fraction",
     """Mean trajectory of a per-step metric, one line per policy.
 
     ``step_logs`` maps policy name -> list of episodes, each a list of per-step
-    dicts (the ``step_log`` from :func:`runner.run_episode`). Episodes are
-    averaged over their common length.
+    dicts (the ``step_log`` from :func:`runner.run_episode`). Shorter episodes are
+    padded with their final value so every curve spans the longest episode.
     """
     plt = _lazy_mpl()
     import numpy as np
@@ -71,8 +71,11 @@ def plot_time_series(step_logs: dict, key: str = "coverage_fraction",
         series = [[d[key] for d in ep] for ep in episodes if ep]
         if not series:
             continue
-        L = min(len(s) for s in series)
-        arr = np.array([s[:L] for s in series], float)
+        # Episodes end at different times (for example when every drone is depleted).
+        # Carry each episode's last value forward instead of cutting all curves to the
+        # shortest episode, which would hide most of the run.
+        L = max(len(s) for s in series)
+        arr = np.array([s + [s[-1]] * (L - len(s)) for s in series], float)
         mean = arr.mean(0)
         ax.plot(range(L), mean, label=name, color=PALETTE[i % len(PALETTE)])
         ax.fill_between(range(L), mean - arr.std(0), mean + arr.std(0),
