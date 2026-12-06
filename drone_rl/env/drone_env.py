@@ -90,7 +90,7 @@ class DroneEnv(ParallelEnv):
             station_list=list(spec.stations), fire=spec.fire.copy(), flood=spec.flood.copy(),
             victims=[Victim(i, p) for i, p in enumerate(spec.victims)], drones=drones,
             visit_step=np.full((H, W), -1, np.int32), visit_agent=np.full((H, W), -1, np.int32),
-            cc=CommandCenter(H, W), events=[], battery_spent={a: 0.0 for a in drones})
+            cc=CommandCenter(H, W, c.refresh_age), events=[], battery_spent={a: 0.0 for a in drones})
         self.agents = list(self.possible_agents)
         self.trajectory = []
         # initial sensing so drones start with a view of their surroundings

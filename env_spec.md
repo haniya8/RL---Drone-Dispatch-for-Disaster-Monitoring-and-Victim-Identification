@@ -264,6 +264,8 @@ All in a YAML file, loaded into a dataclass `EnvConfig`. **Defaults for the base
 | `sense_radius_passive`, `sense_radius_scan` | 1, 2 | |
 | `false_positive_rate` | 0.02 | |
 | `hazard_mode` | `both` | `both`, `fire` or `flood`: which dynamic hazards the generator creates. With `fire` or `flood`, the other hazard never appears in the episode |
+| `reward_weights` | `{}` | Overrides entries of the default table `W` in `obs_reward/reward.py`, for reward ablations. Unknown keys raise an error |
+| `low_battery_frac` | 0.25 | At or below this battery fraction a drone is low; recharging then emits `LOW_BATTERY_RETURN` |
 | `incident_density` | 0.08 | Fraction of cells that are initial hazards |
 | `fire_spread_rate`, `flood_spread_rate` | 0.05, 0.03 | Per-step per-neighbor probability (Member 4 defines exactly) |
 | `severity` | 1.0 | Scalar multiplier on density and spread rates (for the "moderate change in severity" tests) |

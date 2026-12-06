@@ -1,7 +1,7 @@
 # Part 2 Design Report — Member 2
 **Files:** `drone_rl/obs_reward/command_center.py`, `masking.py`, `observation.py`, `reward.py`  
 **Spec reference:** `env_spec.md` §3.1, §6, §7, §8, §9  
-**Status:** Complete, 159/159 validation checks pass
+**Status:** Complete. Tests: `tests/test_part2.py` and `tests/test_member2_fixes.py` (run `python -m pytest tests -q`).
 
 ---
 
@@ -68,13 +68,13 @@ This distinction is enforced in both `is_new_detection()` (queuing gate) and `re
 
 **Off-grid moves are not masked.** A move off the boundary is a no-op that still costs battery. The agent is expected to learn to avoid this via the battery-efficiency penalty in the reward function.
 
-### 2.2 `LOW_BATTERY_FRAC = 0.25`
+### 2.2 Low-battery threshold (`cfg.low_battery_frac`, default 0.25)
 
-Defined in `masking.py` and imported by both `drone_env.py` and `reward.py`. A drone is considered "low battery" when `battery ≤ 0.25 × battery_capacity`. This threshold is the trigger for:
-- `is_low_battery(state, agent) → bool` — helper used by training code and tests.
-- `LOW_BATTERY_RETURN` event emission in `drone_env.py` (see §4.3).
-
-Keeping the constant in `masking.py` means it has one owner (Member 2) and one import site for anyone who needs it.
+A drone is "low battery" when `battery <= low_battery_frac x battery_capacity`. The threshold is a
+config key in `EnvConfig`, so it can be changed in a YAML file or a config call with no code
+change. `is_low_battery(state, agent)` in `masking.py` is the helper; it is used for:
+- `LOW_BATTERY_RETURN` event emission in `drone_env.py` (see section 4.3), and
+- tests and training code that need the flag.
 
 ---
 
@@ -139,52 +139,77 @@ Direction is computed toward the **nearest** station (Manhattan distance). When 
 
 ### 4.1 Design principles
 
-1. **Victim reporting is the primary objective** and receives the highest weight. Speed is additionally incentivised by a time-decaying bonus so agents learn to detect and report promptly rather than accumulate a large pending queue.
-2. **Hazard awareness** provides secondary rewards. Dynamic hazards earn a smaller additional reward on re-report when the CC info is stale, incentivising continued monitoring rather than one-shot reporting.
-3. **Exploration** earns a small per-cell reward that is progressively offset by the duplicate-coverage penalty. This encourages drones to spread out without penalising normal sequential flight.
-4. **Battery safety** is managed via two complementary terms: a small positive bonus for returning to a station with critically low battery (safe return), and a large negative penalty for reaching zero battery away from a station (depletion).
-5. **Coordination** is penalised via collisions (two drones at the same cell) and duplicate coverage. Both terms push emergent separation without requiring explicit communication.
-6. **Efficiency** is lightly penalised by charging a small cost per battery unit consumed, discouraging aimless wandering independently of depletion.
+1. **Victim reporting is the primary objective** and receives the highest weight. Speed is
+   incentivised twice: a time-decaying bonus on the report, and a `late_detection` penalty that
+   charges every step a victim stays undiscovered (shared by all drones).
+2. **Hazard awareness is secondary and deliberately cheap per cell.** A map has far more hazard
+   cells (dozens of rubble and blocked-road cells) than victims. An earlier version paid 3.0 per
+   new hazard report, which under a random policy gave about 256 reward per episode from hazards
+   against about 58 from victims, so a policy could do better by farming hazard reports than by
+   finding people. Hazards now pay 0.3 per new cell and 0.15 per refresh, about 25 per episode
+   against about 58 for victims.
+3. **Exploration** earns a small per-cell reward, offset by the duplicate-coverage penalty so
+   drones spread out without penalising normal sequential flight.
+4. **Battery safety** uses a small bonus for returning to recharge while low, a per-unit battery
+   cost, and a large penalty for running out away from a station.
+5. **Coordination** is penalised via collisions and duplicate coverage.
+6. **Reporting delay** is penalised by `pending_delay`: a small per-step cost for each detection a
+   drone carries without reporting, so detections are reported promptly instead of hoarded.
 
-### 4.2 Weight table
+### 4.2 Weight table (defaults in `W`)
 
 | Key | Value | Applies to |
 |---|---|---|
-| `victim_reported` | +10.0 | First confirmed delivery of a victim to the CC |
-| `victim_reported_fast_bonus` | +10.0 (max) | Speed bonus, linearly decayed: `+10 × max(0, 1 − delay / 30)` |
+| `victim_reported` | +10.0 | First confirmed delivery of a victim to the command center |
+| `victim_reported_fast_bonus` | +10.0 (max) | Linearly decayed: `+10 x max(0, 1 - delay / 30)` |
 | `fast_horizon` | 30 steps | Delay at which the speed bonus reaches zero |
-| `victim_detected` | +1.5 × conf | Each true-positive detection added to pending |
-| `false_victim_reported` | −3.0 | Each false-positive victim delivered to CC |
-| `hazard_reported_new` | +3.0 | First report of an unknown hazard cell |
-| `hazard_reported_update` | +1.5 | Refresh of a stale dynamic (fire/flood) cell |
-| `hazard_detected` | +0.3 | Each hazard detection added to pending |
+| `victim_detected` | +1.5 x conf | Each true-positive detection added to pending |
+| `false_victim_reported` | -3.0 | Each false-positive victim delivered to the command center |
+| `late_detection` | -0.02 | Per step, per victim not yet detected (added to every drone) |
+| `hazard_reported_new` | +0.3 | First report of an unknown hazard cell |
+| `hazard_reported_update` | +0.15 | Refresh of a stale fire or flood cell |
+| `hazard_detected` | +0.02 | Each hazard detection added to pending |
 | `new_cell` | +0.08 | Per newly covered cell |
-| `duplicate_cell` | −0.03 | Per duplicate-covered cell within `dup_window` |
-| `low_battery_return` | +0.5 | Per recharge step while battery ≤ `LOW_BATTERY_FRAC` |
-| `depleted` | −15.0 | Per drone that exhausts battery off-station |
-| `battery_spent` | −0.01 | Per battery unit consumed this step (continuous) |
-| `collision` | −1.5 | Per drone involved in a same-cell collision |
-| `invalid_action` | −0.2 | Per invalid action submitted (bypassing the mask) |
+| `duplicate_cell` | -0.03 | Per duplicate-covered cell within `dup_window` |
+| `low_battery_return` | +0.5 | Per recharge step while battery is at or below `low_battery_frac` |
+| `depleted` | -15.0 | Per drone that exhausts its battery off a station |
+| `battery_spent` | -0.01 | Per battery unit consumed this step |
+| `collision` | -1.5 | Per drone involved in a same-cell collision |
+| `invalid_action` | -0.2 | Per invalid action submitted (bypassing the mask) |
+| `pending_delay` | -0.01 | Per step, per unreported detection carried by an active drone |
+
+**Overriding weights.** The table above is the default. An experiment changes one entry without
+editing source: `EnvConfig(reward_weights={"duplicate_cell": 0.0})`. Unknown keys raise
+`KeyError`. This is how the reward-component ablations are run.
 
 ### 4.3 `LOW_BATTERY_RETURN` event
 
-This event (reserved in env_spec.md §9) is now active. It is emitted in `drone_env.py` when a drone takes RECHARGE with `battery / battery_capacity ≤ LOW_BATTERY_FRAC`. The threshold constant is owned by `masking.py` and imported by `drone_env.py`.
-
-The reward for this event is intentionally small (+0.5) so that the agent cannot profitably drain its battery repeatedly to collect the bonus — the exploration and coverage rewards for being out searching are much larger.
+Reserved in `env_spec.md` section 9 and now active. It is emitted in `drone_env.py` when a drone
+takes RECHARGE on a station with `is_low_battery` true. Its reward (+0.5) is intentionally small:
+a drone would have to burn about 30 battery units flying to collect it, and the coverage rewards
+for being out searching are larger, so draining the battery on purpose does not pay.
 
 ### 4.4 Events with no reward term
 
-`RECHARGED`, `EPISODE_END`, `HAZARD_DETECTED` (not currently listed — only `HAZARD_REPORTED` is rewarded), and `LOW_BATTERY_RETURN` while above threshold produce no reward. The `compute_reward` function ignores unknown event types silently, so adding new events to `env_spec.md` does not require changes to this file unless a reward term is desired.
+`RECHARGED`, `EPISODE_END`, and `LOW_BATTERY_RETURN` below the threshold produce no reward.
+`HAZARD_DETECTED` does pay, but only +0.02. `compute_reward` ignores unknown event types
+silently, so adding events to `env_spec.md` needs no change here unless a reward term is wanted.
 
-### 4.5 Expected reward scale (small config)
+### 4.5 Expected reward scale (small config, measured)
 
-| Scenario | Approximate total reward |
+Measured with a uniformly random masked policy on the small config (16x16, 3 drones, 8 victims,
+200 steps), 30 seeds, team return summed over drones:
+
+| Quantity | Value |
 |---|---|
-| Perfect (8 victims reported within 30 steps, 20 hazard cells, 100 new cells) | ≈ +226 |
-| Competent random-action policy (2–3 victims, slow) | ≈ +40 to +80 |
-| 2 drones depleted, 1 victim reported | ≈ −15 |
+| Mean team return per episode | about +5 (range about -82 to +96) |
+| Victims reported per episode | about 3.3 of 8 |
+| Reward from victims (reported + detected) | about 58 |
+| Reward from hazards (reported + detected) | about 25 |
 
-These figures are for the small config (16×16, 3 drones, 8 victims, 200 steps). Reward scale grows approximately linearly with victim count and grid area.
+A trained policy should raise victims reported toward 8 and cut `depleted` and `late_detection`
+losses. The upper bound from victims alone is 8 x 20 = 160 plus detection rewards. These numbers
+come from the code, not an estimate; regenerate them if weights change.
 
 ---
 
@@ -192,7 +217,7 @@ These figures are for the small config (16×16, 3 drones, 8 victims, 200 steps).
 
 ```
 drone_env.py
-  └─ imports LOW_BATTERY_FRAC  ←  masking.py
+  └─ calls is_low_battery()    ←  masking.py
   └─ calls action_mask()       ←  masking.py
   └─ calls build_obs()         ←  observation.py
   └─ calls compute_reward()    ←  reward.py
@@ -204,8 +229,8 @@ observation.py
   └─ calls cc.last_report_any() ← command_center.py
 
 reward.py
-  └─ reads W dict (self-contained)
-  └─ reads state.battery_spent (set by drone_env.py)
+  └─ reads W (defaults) merged with cfg.reward_weights
+  └─ reads state.battery_spent (set by drone_env.py), state.victims, drone.pending
 
 Member 4 eval module (future)
   └─ calls cc.summary()        ←  command_center.py
@@ -216,9 +241,9 @@ Member 4 eval module (future)
 
 ## 6. Change protocol
 
-- **Reward weights** (`W` dict in `reward.py`): change freely, no spec PR needed. Run `pytest tests/test_part2.py::TestReward` after any weight change to confirm sign and ratio invariants still hold.
+- **Reward weights** (`W` in `reward.py`, or `reward_weights` in the config): change freely, no spec PR needed. Run `python -m pytest tests/test_part2.py::TestReward tests/test_member2_fixes.py` after any weight change. The hazards-versus-victims balance test fails if hazard rewards grow large enough to be farmed.
 - **Observation channels** (count or order): requires a spec PR that bumps `N_CHANNELS` and updates §8.1 of `env_spec.md`. Member 3 must be notified as this changes the actor input shape.
 - **Vec features** (count): same — requires spec PR, `N_VEC` bump, Member 3 notification.
-- **`LOW_BATTERY_FRAC`**: change in `masking.py` only; propagates automatically to `drone_env.py` and `reward.py` via import.
+- **Low-battery threshold**: `low_battery_frac` in `EnvConfig`; `is_low_battery()` reads it, so `drone_env.py` and tests follow automatically.
 - **`refresh_age`**: this is a config key in `EnvConfig` (Member 1), not hardcoded here. Changing it in a YAML or config call affects staleness behaviour with no code change.
 - **Adding a new event type**: add a handler branch in `compute_reward()` and a corresponding test case. If the event carries new fields, update §9 of `env_spec.md`.
