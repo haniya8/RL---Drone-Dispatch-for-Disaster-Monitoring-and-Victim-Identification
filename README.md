@@ -82,7 +82,7 @@ For the long run on Colab (GPU, checkpoints to Drive) see
 |---|---|---|
 | `drone_rl/env/` | Member 1 | environment, config, map generator, state |
 | `drone_rl/obs_reward/` | Member 2 | command center, observation builder, masking, reward |
-| `drone_rl/hazards/` | Member 4 | fire/flood dynamics, sensing model |
+| `drone_rl/hazards/` | Member 2 | fire/flood dynamics, sensing model |
 | `drone_rl/training/` | Member 3 | MAPPO (shared actor, centralized critic), configs, CSV logging, checkpoints |
 | `drone_rl/baselines/` | Member 4 | random / greedy / nearest / coverage / heuristic policies |
 | `drone_rl/eval/` | Member 4 | metrics, runner, seeds/OOD, plots, replay |
