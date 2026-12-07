@@ -70,6 +70,16 @@ class EnvConfig:
     seed: int = 0
     record: bool = False
     end_when_all_reported: bool = False
+    # Extra penalty (per unflown step, summed over the team) charged when every drone is
+    # depleted before the time limit. 0 = off (original behaviour). Added because the
+    # learned policy otherwise gains return by letting all drones die early.
+    early_end_penalty: float = 0.0
+    # Safe-return action mask (off by default = original behaviour). When on, an action is
+    # masked if it would leave less battery than the straight-line trip back to the nearest
+    # station plus `safe_return_margin`. Moves are 1 cell/step on an open grid, so the L1
+    # distance is the exact return cost. Used because the agent never learned to recharge.
+    safe_return_mask: bool = False
+    safe_return_margin: float = 2.0
 
     @classmethod
     def from_yaml(cls, path: str, **overrides) -> "EnvConfig":

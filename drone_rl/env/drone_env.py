@@ -191,6 +191,11 @@ class DroneEnv(ParallelEnv):
         all_reported = c.end_when_all_reported and all(v.reported_step is not None for v in s.victims)
         terminated = all_depleted or all_reported
         truncated = s.t >= c.max_steps and not terminated
+        if all_depleted and not all_reported and c.early_end_penalty > 0:
+            # charge for the steps the team could not fly, split across drones
+            share = c.early_end_penalty * max(c.max_steps - s.t, 0) / len(self.possible_agents)
+            for a in self.possible_agents:
+                rewards[a] -= share
         if terminated or truncated:
             reason = "all_depleted" if all_depleted else "all_reported" if all_reported else "time_limit"
             events.append({"type": "EPISODE_END", "reason": reason})

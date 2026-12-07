@@ -5,6 +5,9 @@ __pycache__/
 runs/
 checkpoints/
 *.pt
-# course material kept local
+# the single released checkpoint used by the report is committed on purpose
+!release/*.pt
+# course material kept local, but the final report PDF must be tracked
 *.pdf
+!reports/*.pdf
 work_distribution.xlsx
