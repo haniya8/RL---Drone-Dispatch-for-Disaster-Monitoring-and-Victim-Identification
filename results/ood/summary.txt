@@ -1,0 +1,208 @@
+
+=== in_dist: 16x16, 3 drones, 8 victims, battery 40.0, severity 1.0, 30 test seeds ===
+metric                                mappo     heuristic      coverage       nearest        random
+---------------------------------------------------------------------------------------------------
+victim_report_rate                    0.746         0.958         0.950         0.963         0.392
+victims_detected                      6.000         7.667         7.600         7.700         3.233
+time_to_first_victim_report          12.767         4.433         3.633         3.733        12.600
+mean_victim_delay                     1.529         2.068         1.749         1.476         4.729
+coverage_fraction                     0.882         0.972         0.981         0.986         0.431
+mean_hazard_report_delay              3.089         2.205         2.268         2.472         4.510
+duplicate_ratio                       0.600         0.884         0.742         0.825         0.781
+battery_used                        124.373       503.147       482.750       483.550       133.267
+false_positives_reported              3.067        17.800        17.900        17.567         3.333
+collision                             8.900        34.467        20.867        35.567         1.333
+drones_depleted                       3.000         0.000         0.000         0.000         3.000
+return                               59.368       -13.375        61.987         6.385       -10.201
+
+=== large_grid: 32x32, 3 drones, 8 victims, battery 40.0, severity 1.0, 30 test seeds ===
+metric                                mappo     heuristic      coverage       nearest        random
+---------------------------------------------------------------------------------------------------
+victim_report_rate                    0.404         0.704         0.442         0.721         0.200
+victims_detected                      3.267         5.633         3.533         5.767         1.667
+time_to_first_victim_report          19.533         8.167        26.167        13.867        39.933
+mean_victim_delay                     1.428         1.630         5.984         3.008         3.449
+coverage_fraction                     0.292         0.345         0.265         0.412         0.120
+mean_hazard_report_delay              3.201         2.300         7.216         3.947         4.763
+duplicate_ratio                       0.571         0.832         0.645         0.635         0.761
+battery_used                        128.550       513.810       499.933       488.467       127.863
+false_positives_reported              3.167        14.500        16.767        16.667         2.800
+collision                            17.933        24.200        17.933        23.767         0.800
+drones_depleted                       3.000         0.000         0.000         0.000         3.000
+return                              -23.563       -14.603       -47.011        15.564       -37.091
+
+=== more_drones: 16x16, 5 drones, 8 victims, battery 40.0, severity 1.0, 30 test seeds ===
+metric                                mappo     heuristic      coverage       nearest        random
+---------------------------------------------------------------------------------------------------
+victim_report_rate                    0.900         0.992         0.983         0.988         0.512
+victims_detected                      7.233         7.933         7.900         7.900         4.467
+time_to_first_victim_report           5.100         2.867         4.067         3.400         7.200
+mean_victim_delay                     1.544         1.846         1.376         1.721         3.449
+coverage_fraction                     0.956         0.993         0.994         1.000         0.560
+mean_hazard_report_delay              3.849         2.324         2.190         2.333         4.230
+duplicate_ratio                       0.759         0.950         0.893         0.921         0.866
+battery_used                        205.960       845.120       817.233       818.450       215.663
+false_positives_reported              4.800        27.667        28.767        28.033         4.200
+collision                            28.500       104.433        53.367        76.733         6.767
+drones_depleted                       4.967         0.000         0.000         0.000         5.000
+return                              -28.498      -364.054      -118.831      -220.241       -56.396
+
+=== low_battery: 16x16, 3 drones, 8 victims, battery 28.0, severity 1.0, 30 test seeds ===
+metric                                mappo     heuristic      coverage       nearest        random
+---------------------------------------------------------------------------------------------------
+victim_report_rate                    0.604         0.842         0.704         0.875         0.342
+victims_detected                      4.967         6.800         5.700         7.000         2.900
+time_to_first_victim_report           7.333         4.500         3.867         3.567        13.567
+mean_victim_delay                     1.538         1.791         3.055         2.356         3.797
+coverage_fraction                     0.756         0.825         0.690         0.871         0.347
+mean_hazard_report_delay              2.787         2.291         3.979         3.173         4.296
+duplicate_ratio                       0.564         0.902         0.859         0.864         0.764
+battery_used                         90.683       508.920       498.400       495.783        93.800
+false_positives_reported              2.000        16.533        17.500        15.833         2.000
+collision                             9.867        33.867        26.200        45.133         0.733
+drones_depleted                       3.000         0.000         0.000         0.000         3.000
+return                               32.869       -35.611       -40.407       -60.658        -8.678
+
+=== high_severity: 16x16, 3 drones, 8 victims, battery 40.0, severity 1.5, 30 test seeds ===
+metric                                mappo     heuristic      coverage       nearest        random
+---------------------------------------------------------------------------------------------------
+victim_report_rate                    0.738         0.921         0.921         0.954         0.396
+victims_detected                      6.000         7.400         7.433         7.633         3.300
+time_to_first_victim_report           5.500         6.533         6.233         5.967        16.567
+mean_victim_delay                     1.482         1.972         2.782         2.168         4.498
+coverage_fraction                     0.866         0.977         0.974         0.992         0.427
+mean_hazard_report_delay              2.829         2.238         2.560         2.496         4.489
+duplicate_ratio                       0.602         0.874         0.747         0.810         0.777
+battery_used                        127.117       486.700       474.400       474.817       131.320
+false_positives_reported              3.600        17.767        18.233        19.467         3.400
+collision                            10.000        38.500        24.433        35.933         1.400
+drones_depleted                       2.967         0.000         0.000         0.000         3.000
+return                               66.537        -7.634        54.931        14.393        -1.064
+
+=== medium_preset: 24x24, 5 drones, 14 victims, battery 50, severity 1.0, 30 test seeds ===
+metric                                mappo     heuristic      coverage       nearest        random
+---------------------------------------------------------------------------------------------------
+victim_report_rate                    0.733         0.929         0.943         0.969         0.295
+victims_detected                     10.433        13.000        13.200        13.600         4.200
+time_to_first_victim_report           8.133         5.967         6.033         5.767        21.100
+mean_victim_delay                     1.618         2.582         3.275         2.769         4.387
+coverage_fraction                     0.808         0.936         0.962         0.978         0.352
+mean_hazard_report_delay              3.205         2.877         3.119         3.056         4.879
+duplicate_ratio                       0.632         0.896         0.774         0.825         0.816
+battery_used                        265.940      1282.823      1225.700      1224.600       269.747
+false_positives_reported              6.733        38.467        39.433        38.167         5.600
+collision                            36.300        77.967        57.333        71.500         4.033
+drones_depleted                       5.000         0.000         0.000         0.000         5.000
+return                               10.679      -200.899       -49.553       -87.326       -91.196
+
+=== large_preset: 32x32, 8 drones, 24 victims, battery 60, severity 1.0, 30 test seeds ===
+metric                                mappo     heuristic      coverage       nearest        random
+---------------------------------------------------------------------------------------------------
+victim_report_rate                    0.704         0.935         0.961         0.979         0.304
+victims_detected                     17.033        22.433        23.100        23.633         7.467
+time_to_first_victim_report           4.900         2.300         2.267         2.767         5.867
+mean_victim_delay                     1.450         2.461         2.255         2.143         4.473
+coverage_fraction                     0.810         0.955         0.981         0.995         0.332
+mean_hazard_report_delay              3.699         3.060         2.671         2.806         4.775
+duplicate_ratio                       0.668         0.911         0.820         0.850         0.846
+battery_used                        495.777      2734.847      2643.233      2639.033       510.967
+false_positives_reported             11.267        78.800        78.067        80.933        12.933
+collision                            75.767       155.867       138.133       136.967        10.000
+drones_depleted                       8.000         0.000         0.000         0.000         8.000
+return                             -107.289      -661.004      -389.922      -394.909      -293.066
+
+=== change vs in_dist (relative, victim_report_rate / return) ===
+           mappo in_dist        report_rate 0.746 (+0.0%)   return     59.4 (in_dist 59.4)
+           mappo large_grid     report_rate 0.404 (-45.8%)   return    -23.6 (in_dist 59.4)
+           mappo more_drones    report_rate 0.900 (+20.7%)   return    -28.5 (in_dist 59.4)
+           mappo low_battery    report_rate 0.604 (-19.0%)   return     32.9 (in_dist 59.4)
+           mappo high_severity  report_rate 0.738 (-1.1%)   return     66.5 (in_dist 59.4)
+           mappo medium_preset  report_rate 0.733 (-1.7%)   return     10.7 (in_dist 59.4)
+           mappo large_preset   report_rate 0.704 (-5.6%)   return   -107.3 (in_dist 59.4)
+       heuristic in_dist        report_rate 0.958 (+0.0%)   return    -13.4 (in_dist -13.4)
+       heuristic large_grid     report_rate 0.704 (-26.5%)   return    -14.6 (in_dist -13.4)
+       heuristic more_drones    report_rate 0.992 (+3.5%)   return   -364.1 (in_dist -13.4)
+       heuristic low_battery    report_rate 0.842 (-12.2%)   return    -35.6 (in_dist -13.4)
+       heuristic high_severity  report_rate 0.921 (-3.9%)   return     -7.6 (in_dist -13.4)
+       heuristic medium_preset  report_rate 0.929 (-3.1%)   return   -200.9 (in_dist -13.4)
+       heuristic large_preset   report_rate 0.935 (-2.5%)   return   -661.0 (in_dist -13.4)
+        coverage in_dist        report_rate 0.950 (+0.0%)   return     62.0 (in_dist 62.0)
+        coverage large_grid     report_rate 0.442 (-53.5%)   return    -47.0 (in_dist 62.0)
+        coverage more_drones    report_rate 0.983 (+3.5%)   return   -118.8 (in_dist 62.0)
+        coverage low_battery    report_rate 0.704 (-25.9%)   return    -40.4 (in_dist 62.0)
+        coverage high_severity  report_rate 0.921 (-3.1%)   return     54.9 (in_dist 62.0)
+        coverage medium_preset  report_rate 0.943 (-0.8%)   return    -49.6 (in_dist 62.0)
+        coverage large_preset   report_rate 0.961 (+1.2%)   return   -389.9 (in_dist 62.0)
+         nearest in_dist        report_rate 0.963 (+0.0%)   return      6.4 (in_dist 6.4)
+         nearest large_grid     report_rate 0.721 (-25.1%)   return     15.6 (in_dist 6.4)
+         nearest more_drones    report_rate 0.988 (+2.6%)   return   -220.2 (in_dist 6.4)
+         nearest low_battery    report_rate 0.875 (-9.1%)   return    -60.7 (in_dist 6.4)
+         nearest high_severity  report_rate 0.954 (-0.9%)   return     14.4 (in_dist 6.4)
+         nearest medium_preset  report_rate 0.969 (+0.7%)   return    -87.3 (in_dist 6.4)
+         nearest large_preset   report_rate 0.979 (+1.7%)   return   -394.9 (in_dist 6.4)
+          random in_dist        report_rate 0.392 (+0.0%)   return    -10.2 (in_dist -10.2)
+          random large_grid     report_rate 0.200 (-48.9%)   return    -37.1 (in_dist -10.2)
+          random more_drones    report_rate 0.512 (+30.9%)   return    -56.4 (in_dist -10.2)
+          random low_battery    report_rate 0.342 (-12.8%)   return     -8.7 (in_dist -10.2)
+          random high_severity  report_rate 0.396 (+1.1%)   return     -1.1 (in_dist -10.2)
+          random medium_preset  report_rate 0.295 (-24.6%)   return    -91.2 (in_dist -10.2)
+          random large_preset   report_rate 0.304 (-22.3%)   return   -293.1 (in_dist -10.2)
+
+=== paired bootstrap 95% CI of (mappo - baseline), per suite ===
+in_dist        vs heuristic  victim_report_rate      -0.212 [-0.308, -0.129] *
+in_dist        vs heuristic  return                 +72.743 [+35.711, +108.717] *
+in_dist        vs coverage   victim_report_rate      -0.204 [-0.300, -0.121] *
+in_dist        vs coverage   return                  -2.619 [-35.387, +26.346]  
+in_dist        vs nearest    victim_report_rate      -0.217 [-0.304, -0.138] *
+in_dist        vs nearest    return                 +52.983 [+21.955, +81.802] *
+in_dist        vs random     victim_report_rate      +0.354 [+0.258, +0.442] *
+in_dist        vs random     return                 +69.569 [+36.882, +98.666] *
+large_grid     vs heuristic  victim_report_rate      -0.300 [-0.371, -0.225] *
+large_grid     vs heuristic  return                  -8.960 [-38.444, +20.341]  
+large_grid     vs coverage   victim_report_rate      -0.037 [-0.129, +0.050]  
+large_grid     vs coverage   return                 +23.448 [-14.808, +60.002]  
+large_grid     vs nearest    victim_report_rate      -0.317 [-0.408, -0.221] *
+large_grid     vs nearest    return                 -39.128 [-74.468, -7.640] *
+large_grid     vs random     victim_report_rate      +0.204 [+0.121, +0.292] *
+large_grid     vs random     return                 +13.527 [-19.696, +44.192]  
+more_drones    vs heuristic  victim_report_rate      -0.092 [-0.133, -0.050] *
+more_drones    vs heuristic  return                +335.556 [+291.203, +381.935] *
+more_drones    vs coverage   victim_report_rate      -0.083 [-0.121, -0.050] *
+more_drones    vs coverage   return                 +90.333 [+64.413, +116.463] *
+more_drones    vs nearest    victim_report_rate      -0.087 [-0.129, -0.046] *
+more_drones    vs nearest    return                +191.743 [+157.166, +227.363] *
+more_drones    vs random     victim_report_rate      +0.388 [+0.312, +0.463] *
+more_drones    vs random     return                 +27.898 [+2.547, +54.002] *
+low_battery    vs heuristic  victim_report_rate      -0.237 [-0.312, -0.167] *
+low_battery    vs heuristic  return                 +68.480 [+35.807, +100.468] *
+low_battery    vs coverage   victim_report_rate      -0.100 [-0.192, +0.000]  
+low_battery    vs coverage   return                 +73.276 [+40.325, +106.063] *
+low_battery    vs nearest    victim_report_rate      -0.271 [-0.342, -0.204] *
+low_battery    vs nearest    return                 +93.526 [+56.938, +130.496] *
+low_battery    vs random     victim_report_rate      +0.263 [+0.179, +0.342] *
+low_battery    vs random     return                 +41.546 [+17.633, +64.797] *
+high_severity  vs heuristic  victim_report_rate      -0.183 [-0.254, -0.108] *
+high_severity  vs heuristic  return                 +74.171 [+40.502, +110.052] *
+high_severity  vs coverage   victim_report_rate      -0.183 [-0.258, -0.108] *
+high_severity  vs coverage   return                 +11.606 [-16.749, +40.455]  
+high_severity  vs nearest    victim_report_rate      -0.217 [-0.279, -0.154] *
+high_severity  vs nearest    return                 +52.144 [+29.433, +74.646] *
+high_severity  vs random     victim_report_rate      +0.342 [+0.250, +0.438] *
+high_severity  vs random     return                 +67.600 [+44.604, +90.372] *
+medium_preset  vs heuristic  victim_report_rate      -0.195 [-0.245, -0.140] *
+medium_preset  vs heuristic  return                +211.577 [+158.199, +266.584] *
+medium_preset  vs coverage   victim_report_rate      -0.210 [-0.252, -0.164] *
+medium_preset  vs coverage   return                 +60.232 [-2.793, +134.578]  
+medium_preset  vs nearest    victim_report_rate      -0.236 [-0.283, -0.186] *
+medium_preset  vs nearest    return                 +98.005 [+46.390, +150.673] *
+medium_preset  vs random     victim_report_rate      +0.438 [+0.379, +0.500] *
+medium_preset  vs random     return                +101.875 [+60.644, +144.914] *
+large_preset   vs heuristic  victim_report_rate      -0.231 [-0.281, -0.185] *
+large_preset   vs heuristic  return                +553.716 [+453.135, +646.083] *
+large_preset   vs coverage   victim_report_rate      -0.257 [-0.306, -0.211] *
+large_preset   vs coverage   return                +282.634 [+171.180, +374.625] *
+large_preset   vs nearest    victim_report_rate      -0.275 [-0.328, -0.225] *
+large_preset   vs nearest    return                +287.620 [+172.388, +387.918] *
+large_preset   vs random     victim_report_rate      +0.400 [+0.349, +0.449] *
+large_preset   vs random     return                +185.777 [+84.772, +277.176] *
+(* = interval excludes 0)

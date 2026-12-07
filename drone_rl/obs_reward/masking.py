@@ -3,7 +3,11 @@ from __future__ import annotations
 
 import numpy as np
 
-from drone_rl.env.state import DEPLETED, N_ACTIONS, RECHARGE, REPORT, SCAN
+from drone_rl.env.state import DEPLETED, MOVE_DELTAS, N_ACTIONS, RECHARGE, REPORT, SCAN
+
+
+def _station_dist(state, pos) -> int:
+    return min(abs(r - pos[0]) + abs(c - pos[1]) for r, c in state.station_list)
 
 
 def action_mask(state, agent: str) -> np.ndarray:
@@ -33,6 +37,23 @@ def action_mask(state, agent: str) -> np.ndarray:
         mask[REPORT] = True
     if state.stations[d.pos] and b < cfg.battery_capacity:
         mask[RECHARGE] = True
+    if cfg.safe_return_mask:
+        # keep enough battery to fly back to the nearest station (exact on an open grid)
+        reserve = cfg.safe_return_margin
+        here = _station_dist(state, d.pos)
+        for act, (dr, dc) in MOVE_DELTAS.items():
+            if mask[act]:
+                nr, nc = d.pos[0] + dr, d.pos[1] + dc
+                if not (0 <= nr < cfg.grid_h and 0 <= nc < cfg.grid_w):
+                    nr, nc = d.pos          # off-grid move is a no-op that still costs battery
+                after = _station_dist(state, (nr, nc))
+                if b - cfg.move_cost < after * cfg.move_cost + reserve:
+                    mask[act] = False
+        if mask[SCAN] and b - cfg.scan_cost < here * cfg.move_cost + reserve:
+            mask[SCAN] = False
+        if mask[REPORT] and b - cfg.report_cost < here * cfg.move_cost + reserve:
+            mask[REPORT] = False
+
     if not mask.any():
         mask[RECHARGE] = True  # idle fallback
 

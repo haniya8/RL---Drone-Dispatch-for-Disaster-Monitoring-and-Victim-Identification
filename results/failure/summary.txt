@@ -1,0 +1,30 @@
+
+=== mappo: 100 test episodes ===
+  ended by all_depleted   100/100 (100%)  mean steps   48.0  report rate 0.760  detected 6.18/8  depleted 3.00
+  victims: 6.18/8 detected, 6.08/8 reported (lost between detection and report: 0.10)
+  by map family:
+    dense_rubble   n= 27  report rate 0.690  depleted 3.00  return    42.3
+    grid_city      n= 24  report rate 0.740  depleted 3.00  return    55.8
+    organic        n= 28  report rate 0.848  depleted 3.00  return    80.7
+    riverside      n= 21  report rate 0.756  depleted 3.00  return    63.7
+  5 worst seeds (report rate, return, end reason, depleted):
+    seed 2000: 0.00   -176.4  all_depleted  depleted 3  steps 83
+    seed 2022: 0.12   -163.4  all_depleted  depleted 3  steps 45
+    seed 2011: 0.25    -13.7  all_depleted  depleted 3  steps 47
+    seed 2004: 0.38   -156.1  all_depleted  depleted 3  steps 49
+    seed 2036: 0.38   -105.7  all_depleted  depleted 3  steps 43
+
+=== heuristic: 100 test episodes ===
+  ended by time_limit     100/100 (100%)  mean steps  200.0  report rate 0.926  detected 7.42/8  depleted 0.00
+  victims: 7.42/8 detected, 7.41/8 reported (lost between detection and report: 0.01)
+  by map family:
+    dense_rubble   n= 27  report rate 0.931  depleted 0.00  return   -42.9
+    grid_city      n= 24  report rate 0.927  depleted 0.00  return   -20.1
+    organic        n= 28  report rate 0.955  depleted 0.00  return    -0.4
+    riverside      n= 21  report rate 0.881  depleted 0.00  return   -42.3
+  5 worst seeds (report rate, return, end reason, depleted):
+    seed 2080: 0.50    -64.7  time_limit  depleted 0  steps 200
+    seed 2084: 0.62   -104.7  time_limit  depleted 0  steps 200
+    seed 2009: 0.75   -136.1  time_limit  depleted 0  steps 200
+    seed 2094: 0.75   -122.4  time_limit  depleted 0  steps 200
+    seed 2066: 0.75   -115.6  time_limit  depleted 0  steps 200
