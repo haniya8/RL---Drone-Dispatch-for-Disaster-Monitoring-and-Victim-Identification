@@ -1,0 +1,5861 @@
+{
+  "in_dist": {
+    "heuristic": {
+      "victims_total": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 7.666666666666667,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 0.9583333333333334,
+        "std": 0.05892556509887896,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 1.875,
+        "std": 0.8720187306856813,
+        "n": 3
+      },
+      "false_positives_reported": {
+        "mean": 16.333333333333332,
+        "std": 1.8856180831641267,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 0.98046875,
+        "std": 0.01940060472103039,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.5768229166666666,
+        "std": 0.11304903162056375,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 7.666666666666667,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 6.0,
+        "std": 7.118052168020874,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 220.0,
+        "std": 16.51262143533445,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 103.33333333333333,
+        "std": 39.160637833870325,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 76.66666666666667,
+        "std": 1.247219128924647,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 305.3333333333333,
+        "std": 31.45720196641074,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 8.333333333333334,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 16.333333333333332,
+        "std": 1.8856180831641267,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 7.666666666666667,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 16.333333333333332,
+        "std": 1.8856180831641267,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 222.0,
+        "std": 16.51262143533445,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 220.0,
+        "std": 16.51262143533445,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 61.666666666666664,
+        "std": 21.483844059096022,
+        "n": 3
+      },
+      "collision": {
+        "mean": 35.0,
+        "std": 8.16496580927726,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 60.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 2.2405523759429253,
+        "std": 0.44055046237906326,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 502.23333333333335,
+        "std": 7.977189702868761,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 251.0,
+        "std": 4.96655480858378,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 1795.3333333333333,
+        "std": 319.51247584753594,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.8743162805884136,
+        "std": 0.01967774235292092,
+        "n": 3
+      },
+      "steps": {
+        "mean": 200.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": -7.3216948595395435,
+        "std": 25.967457448060273,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    },
+    "coverage": {
+      "victims_total": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 6.666666666666667,
+        "std": 1.8856180831641267,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 0.8333333333333334,
+        "std": 0.23570226039551584,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 0.9166666666666666,
+        "std": 0.5034602488997738,
+        "n": 3
+      },
+      "false_positives_reported": {
+        "mean": 19.0,
+        "std": 4.08248290463863,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 0.9869791666666666,
+        "std": 0.018414239093399672,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.4934895833333333,
+        "std": 0.0748216557216596,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 6.666666666666667,
+        "std": 1.8856180831641267,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 2.6666666666666665,
+        "std": 1.8856180831641267,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 178.0,
+        "std": 40.89824772122476,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 80.66666666666667,
+        "std": 20.07209228976613,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 114.33333333333333,
+        "std": 4.9216076867444665,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 199.33333333333334,
+        "std": 19.61858529274955,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 7.0,
+        "std": 2.160246899469287,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 19.0,
+        "std": 4.08248290463863,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 6.666666666666667,
+        "std": 1.8856180831641267,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 19.0,
+        "std": 4.08248290463863,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 179.66666666666666,
+        "std": 41.667999978667346,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 178.0,
+        "std": 40.89824772122476,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 45.666666666666664,
+        "std": 21.791945504908206,
+        "n": 3
+      },
+      "collision": {
+        "mean": 20.666666666666668,
+        "std": 1.247219128924647,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 60.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 1.7342334969994544,
+        "std": 0.28829447024470134,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 487.1666666666667,
+        "std": 6.548960901462833,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 252.66666666666666,
+        "std": 4.714045207910316,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 837.3333333333334,
+        "std": 119.12271916902428,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.7650644596718456,
+        "std": 0.02952357785635559,
+        "n": 3
+      },
+      "steps": {
+        "mean": 200.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": 19.37555409436961,
+        "std": 56.84351571378502,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    },
+    "nearest": {
+      "victims_total": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 7.333333333333333,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 0.9166666666666666,
+        "std": 0.05892556509887896,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 1.0178571428571428,
+        "std": 0.4448782605013047,
+        "n": 3
+      },
+      "false_positives_reported": {
+        "mean": 19.666666666666668,
+        "std": 3.2998316455372216,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 0.9908854166666666,
+        "std": 0.008026580733032522,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.5416666666666666,
+        "std": 0.09376808274681683,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 7.333333333333333,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 2.6666666666666665,
+        "std": 2.494438257849294,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 210.33333333333334,
+        "std": 51.912319240127275,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 96.66666666666667,
+        "std": 26.157641755751268,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 107.33333333333333,
+        "std": 3.2998316455372216,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 299.0,
+        "std": 49.88653793025396,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 7.666666666666667,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 19.666666666666668,
+        "std": 3.2998316455372216,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 7.333333333333333,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 19.666666666666668,
+        "std": 3.2998316455372216,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 213.33333333333334,
+        "std": 53.324999348856586,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 210.33333333333334,
+        "std": 51.912319240127275,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 61.666666666666664,
+        "std": 23.442601296689656,
+        "n": 3
+      },
+      "collision": {
+        "mean": 36.0,
+        "std": 22.627416997969522,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 60.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 2.574423241829214,
+        "std": 0.33407977375881226,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 485.0,
+        "std": 8.573214099741124,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 253.66666666666666,
+        "std": 2.0548046676563256,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 1287.3333333333333,
+        "std": 358.9543455959577,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.8265431673903055,
+        "std": 0.03841377257876076,
+        "n": 3
+      },
+      "steps": {
+        "mean": 200.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": -9.465630074981789,
+        "std": 80.48305109638135,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    },
+    "random": {
+      "victims_total": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 2.3333333333333335,
+        "std": 1.247219128924647,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 0.2916666666666667,
+        "std": 0.15590239111558088,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 4.583333333333333,
+        "std": 1.504622507105649,
+        "n": 3
+      },
+      "false_positives_reported": {
+        "mean": 3.0,
+        "std": 0.816496580927726,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 0.4583333333333333,
+        "std": 0.10699290929257363,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.14192708333333334,
+        "std": 0.04525559165880928,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 2.6666666666666665,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 10.666666666666666,
+        "std": 3.2998316455372216,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 36.333333333333336,
+        "std": 14.267289706021797,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 11.333333333333334,
+        "std": 9.392668535736913,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 36.666666666666664,
+        "std": 7.1336448530109,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 74.33333333333333,
+        "std": 12.472191289246473,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 3.3333333333333335,
+        "std": 1.8856180831641267,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 4.0,
+        "std": 0.816496580927726,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 2.3333333333333335,
+        "std": 1.247219128924647,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 3.0,
+        "std": 0.816496580927726,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 45.666666666666664,
+        "std": 16.027753706895076,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 36.333333333333336,
+        "std": 14.267289706021797,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 2.0,
+        "std": 1.4142135623730951,
+        "n": 3
+      },
+      "collision": {
+        "mean": 0.6666666666666666,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 3.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 2.6666666666666665,
+        "std": 2.3570226039551585,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 5.105478156174751,
+        "std": 0.6480062511839686,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 129.46666666666667,
+        "std": 6.775117875153336,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 117.33333333333333,
+        "std": 27.39018477889885,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 323.6666666666667,
+        "std": 85.75287491131452,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.7268264204017728,
+        "std": 0.06049556457198132,
+        "n": 3
+      },
+      "steps": {
+        "mean": 52.666666666666664,
+        "std": 4.921607686744467,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 3.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": -23.540814589595744,
+        "std": 37.65405534435108,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    },
+    "mappo": {
+      "victims_total": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 3.6666666666666665,
+        "std": 2.6246692913372702,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 0.4583333333333333,
+        "std": 0.3280836614171588,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 1.45,
+        "std": 0.050000000000000044,
+        "n": 2
+      },
+      "false_positives_reported": {
+        "mean": 2.6666666666666665,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 0.8255208333333334,
+        "std": 0.10287282403699834,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.23697916666666666,
+        "std": 0.0296349132206798,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 3.6666666666666665,
+        "std": 2.6246692913372702,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 69.66666666666667,
+        "std": 92.16772151295099,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 62.666666666666664,
+        "std": 7.845734863959881,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 24.666666666666668,
+        "std": 6.236095644623235,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 56.0,
+        "std": 10.801234497346433,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 68.0,
+        "std": 22.90560339014597,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 4.333333333333333,
+        "std": 3.2998316455372216,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 2.6666666666666665,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 3.6666666666666665,
+        "std": 2.6246692913372702,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 2.6666666666666665,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 75.66666666666667,
+        "std": 9.741092797468305,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 62.666666666666664,
+        "std": 7.845734863959881,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "collision": {
+        "mean": 11.0,
+        "std": 13.4412301024373,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 3.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 2.0,
+        "std": 2.8284271247461903,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 3.190985324947589,
+        "std": 0.7052724362794196,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 131.0,
+        "std": 15.556349186104045,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 211.33333333333334,
+        "std": 26.335442953471574,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 416.3333333333333,
+        "std": 170.8963298481145,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.6313071830012822,
+        "std": 0.13810077057152953,
+        "n": 3
+      },
+      "steps": {
+        "mean": 56.0,
+        "std": 19.096247449870006,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 3.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": -11.487568997323663,
+        "std": 116.65069865480831,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    }
+  },
+  "large_grid": {
+    "heuristic": {
+      "victims_total": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 6.0,
+        "std": 0.816496580927726,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 0.75,
+        "std": 0.10206207261596575,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 1.611111111111111,
+        "std": 0.9844469525927417,
+        "n": 3
+      },
+      "false_positives_reported": {
+        "mean": 14.333333333333334,
+        "std": 3.39934634239519,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 0.3268229166666667,
+        "std": 0.06049610046205831,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.15364583333333334,
+        "std": 0.01976316306856841,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 6.0,
+        "std": 0.816496580927726,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 12.666666666666666,
+        "std": 2.6246692913372702,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 254.0,
+        "std": 27.85677655436824,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 87.0,
+        "std": 22.686266036231405,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 93.33333333333333,
+        "std": 14.522013940527977,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 258.0,
+        "std": 7.118052168020874,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 6.0,
+        "std": 0.816496580927726,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 15.333333333333334,
+        "std": 3.39934634239519,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 6.0,
+        "std": 0.816496580927726,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 14.333333333333334,
+        "std": 3.39934634239519,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 256.6666666666667,
+        "std": 28.778850258865837,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 254.0,
+        "std": 27.85677655436824,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 82.66666666666667,
+        "std": 48.14099661988268,
+        "n": 3
+      },
+      "collision": {
+        "mean": 18.666666666666668,
+        "std": 8.178562764256865,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 60.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 2.633505735383777,
+        "std": 0.5056944361771267,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 507.6000000000001,
+        "std": 5.826376804384234,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 334.6666666666667,
+        "std": 61.94800687314771,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 1549.3333333333333,
+        "std": 144.9513328289495,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.8239224378960971,
+        "std": 0.014428757134018212,
+        "n": 3
+      },
+      "steps": {
+        "mean": 200.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": 21.343480938211545,
+        "std": 49.401134712845874,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    },
+    "coverage": {
+      "victims_total": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 3.6666666666666665,
+        "std": 1.247219128924647,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 0.4583333333333333,
+        "std": 0.15590239111558088,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 5.133333333333334,
+        "std": 2.994810326028827,
+        "n": 3
+      },
+      "false_positives_reported": {
+        "mean": 17.0,
+        "std": 1.4142135623730951,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 0.2740885416666667,
+        "std": 0.03979084433459842,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.13053385416666666,
+        "std": 0.032293897982385175,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 3.6666666666666665,
+        "std": 1.247219128924647,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 27.666666666666668,
+        "std": 17.93197020841702,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 204.66666666666666,
+        "std": 16.81930108205715,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 68.0,
+        "std": 19.79898987322333,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 106.66666666666667,
+        "std": 15.062831370260005,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 107.0,
+        "std": 10.677078252031311,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 3.6666666666666665,
+        "std": 1.247219128924647,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 17.0,
+        "std": 1.4142135623730951,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 3.6666666666666665,
+        "std": 1.247219128924647,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 17.0,
+        "std": 1.4142135623730951,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 206.0,
+        "std": 17.204650534085253,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 204.66666666666666,
+        "std": 16.81930108205715,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 63.0,
+        "std": 25.664502073226878,
+        "n": 3
+      },
+      "collision": {
+        "mean": 17.666666666666668,
+        "std": 6.847546194724712,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 60.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 7.437987222503968,
+        "std": 0.0931107127631308,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 500.8333333333333,
+        "std": 4.249182927993988,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 280.6666666666667,
+        "std": 40.74582459862878,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 522.6666666666666,
+        "std": 103.34838600040587,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.6468287221499994,
+        "std": 0.04205484465892671,
+        "n": 3
+      },
+      "steps": {
+        "mean": 200.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": -46.3178726422511,
+        "std": 43.886147144816825,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    },
+    "nearest": {
+      "victims_total": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 5.666666666666667,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 0.7083333333333334,
+        "std": 0.05892556509887896,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 2.9111111111111114,
+        "std": 1.775623694979553,
+        "n": 3
+      },
+      "false_positives_reported": {
+        "mean": 13.666666666666666,
+        "std": 1.699673171197595,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 0.3811848958333333,
+        "std": 0.032066693635481126,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.15559895833333334,
+        "std": 0.010096394804212776,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 5.666666666666667,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 23.333333333333332,
+        "std": 21.699974398346395,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 243.66666666666666,
+        "std": 36.298148100909444,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 75.33333333333333,
+        "std": 14.055445761538676,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 156.33333333333334,
+        "std": 10.656244908763853,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 203.33333333333334,
+        "std": 71.96912918436318,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 5.666666666666667,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 13.666666666666666,
+        "std": 1.699673171197595,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 5.666666666666667,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 13.666666666666666,
+        "std": 1.699673171197595,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 248.0,
+        "std": 35.364765892999586,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 243.66666666666666,
+        "std": 36.298148100909444,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 74.66666666666667,
+        "std": 47.72374205314956,
+        "n": 3
+      },
+      "collision": {
+        "mean": 24.333333333333332,
+        "std": 14.817407180595245,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 60.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 4.954382636888205,
+        "std": 1.0498918266049748,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 489.1666666666667,
+        "std": 2.0138409955990952,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 390.3333333333333,
+        "std": 32.83629428273267,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 878.3333333333334,
+        "std": 394.4670103091287,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.6636141672448541,
+        "std": 0.09737946575064158,
+        "n": 3
+      },
+      "steps": {
+        "mean": 200.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": 4.612033368059737,
+        "std": 58.76794482751056,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    },
+    "random": {
+      "victims_total": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 1.3333333333333333,
+        "std": 1.247219128924647,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 0.16666666666666666,
+        "std": 0.15590239111558088,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 3.166666666666667,
+        "std": 0.8333333333333333,
+        "n": 2
+      },
+      "false_positives_reported": {
+        "mean": 3.0,
+        "std": 0.816496580927726,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 0.12239583333333333,
+        "std": 0.02776293888049531,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.030924479166666668,
+        "std": 0.0114535234933328,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 1.3333333333333333,
+        "std": 1.247219128924647,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 75.66666666666667,
+        "std": 87.92547349254873,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 35.0,
+        "std": 11.775681155103795,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 7.0,
+        "std": 7.874007874011811,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 36.666666666666664,
+        "std": 10.402991022884823,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 75.33333333333333,
+        "std": 10.077477638553983,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 1.3333333333333333,
+        "std": 1.247219128924647,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 3.0,
+        "std": 0.816496580927726,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 1.3333333333333333,
+        "std": 1.247219128924647,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 3.0,
+        "std": 0.816496580927726,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 39.0,
+        "std": 12.083045973594572,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 35.0,
+        "std": 11.775681155103795,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 4.333333333333333,
+        "std": 4.784233364802441,
+        "n": 3
+      },
+      "collision": {
+        "mean": 0.6666666666666666,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 3.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 1.3333333333333333,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 5.467982845312037,
+        "std": 0.8570448035685487,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 125.89999999999999,
+        "std": 2.969848480983498,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 125.33333333333333,
+        "std": 28.429249413627197,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 341.0,
+        "std": 52.76994093863159,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.7308087842301038,
+        "std": 0.05856067109943034,
+        "n": 3
+      },
+      "steps": {
+        "mean": 49.666666666666664,
+        "std": 2.6246692913372702,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 3.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": -43.62208718327804,
+        "std": 34.371799319961724,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    },
+    "mappo": {
+      "victims_total": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 3.0,
+        "std": 1.4142135623730951,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 0.375,
+        "std": 0.1767766952966369,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 1.6333333333333335,
+        "std": 0.5792715732327589,
+        "n": 3
+      },
+      "false_positives_reported": {
+        "mean": 3.0,
+        "std": 0.816496580927726,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 0.3385416666666667,
+        "std": 0.014293293229231866,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.07845052083333333,
+        "std": 0.005984627705354895,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 3.0,
+        "std": 1.4142135623730951,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 9.333333333333334,
+        "std": 1.8856180831641267,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 82.33333333333333,
+        "std": 4.714045207910316,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 9.0,
+        "std": 7.0710678118654755,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 73.66666666666667,
+        "std": 3.681787005729087,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 48.333333333333336,
+        "std": 8.576453553512405,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 3.6666666666666665,
+        "std": 1.699673171197595,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 3.0,
+        "std": 0.816496580927726,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 3.0,
+        "std": 1.4142135623730951,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 3.0,
+        "std": 0.816496580927726,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 89.33333333333333,
+        "std": 6.847546194724712,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 82.33333333333333,
+        "std": 4.714045207910316,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 1.6666666666666667,
+        "std": 1.247219128924647,
+        "n": 3
+      },
+      "collision": {
+        "mean": 8.0,
+        "std": 3.265986323710904,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 3.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 3.001910419562696,
+        "std": 0.34825218051575346,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 120.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 346.6666666666667,
+        "std": 14.636332266733431,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 323.6666666666667,
+        "std": 52.46797965320266,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.4797897952365444,
+        "std": 0.05054146896843746,
+        "n": 3
+      },
+      "steps": {
+        "mean": 45.0,
+        "std": 0.816496580927726,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 3.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": 6.315928177168047,
+        "std": 37.10676307809138,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    }
+  },
+  "more_drones": {
+    "heuristic": {
+      "victims_total": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 1.9166666666666667,
+        "std": 1.0474837574980447,
+        "n": 3
+      },
+      "false_positives_reported": {
+        "mean": 28.666666666666668,
+        "std": 2.3570226039551585,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.6575520833333334,
+        "std": 0.009743899444723805,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 1.6666666666666667,
+        "std": 1.247219128924647,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 302.0,
+        "std": 20.607442021431645,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 115.66666666666667,
+        "std": 8.65383665716478,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 78.33333333333333,
+        "std": 4.714045207910316,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 688.3333333333334,
+        "std": 16.438437341250605,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 8.666666666666666,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 28.666666666666668,
+        "std": 2.3570226039551585,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 28.666666666666668,
+        "std": 2.3570226039551585,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 310.6666666666667,
+        "std": 19.754043186705402,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 302.0,
+        "std": 20.607442021431645,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 118.33333333333333,
+        "std": 25.170529504870483,
+        "n": 3
+      },
+      "collision": {
+        "mean": 80.33333333333333,
+        "std": 12.283683848458853,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 100.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 2.348798439587913,
+        "std": 0.36331976204606575,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 849.5333333333334,
+        "std": 10.323543749873696,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 256.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 4186.0,
+        "std": 215.03643102197046,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.9422320342819415,
+        "std": 0.0028164799348592237,
+        "n": 3
+      },
+      "steps": {
+        "mean": 200.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": -248.7027533465432,
+        "std": 46.856913425064256,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    },
+    "coverage": {
+      "victims_total": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 0.9583333333333334,
+        "std": 0.3864007706456543,
+        "n": 3
+      },
+      "false_positives_reported": {
+        "mean": 31.333333333333332,
+        "std": 6.128258770283412,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 0.99609375,
+        "std": 0.00318943976924893,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.5794270833333334,
+        "std": 0.04423252018610164,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 5.0,
+        "std": 5.0990195135927845,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 256.6666666666667,
+        "std": 45.616761052149336,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 99.66666666666667,
+        "std": 11.897712198383164,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 123.66666666666667,
+        "std": 2.0548046676563256,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 509.3333333333333,
+        "std": 15.542057635833022,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 8.666666666666666,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 31.333333333333332,
+        "std": 6.128258770283412,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 31.333333333333332,
+        "std": 6.128258770283412,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 261.3333333333333,
+        "std": 46.13265895460852,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 256.6666666666667,
+        "std": 45.616761052149336,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 97.33333333333333,
+        "std": 37.10645346686865,
+        "n": 3
+      },
+      "collision": {
+        "mean": 55.0,
+        "std": 10.614455552060438,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 100.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 2.4602762172284645,
+        "std": 0.5380581876210713,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 826.0,
+        "std": 8.860022573334675,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 255.0,
+        "std": 0.816496580927726,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 2054.3333333333335,
+        "std": 149.34151763287022,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.8891334213378274,
+        "std": 0.0068990147146992245,
+        "n": 3
+      },
+      "steps": {
+        "mean": 200.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": -119.66763462316415,
+        "std": 33.97148354431578,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    },
+    "nearest": {
+      "victims_total": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 2.7083333333333335,
+        "std": 0.05892556509887896,
+        "n": 3
+      },
+      "false_positives_reported": {
+        "mean": 31.0,
+        "std": 6.48074069840786,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.6354166666666666,
+        "std": 0.04400194075186407,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 2.0,
+        "std": 1.632993161855452,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 301.6666666666667,
+        "std": 52.315283511502535,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 101.33333333333333,
+        "std": 18.80307303489394,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 103.0,
+        "std": 1.4142135623730951,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 653.6666666666666,
+        "std": 12.657891697365017,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 9.333333333333334,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 31.0,
+        "std": 6.48074069840786,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 31.0,
+        "std": 6.48074069840786,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 307.0,
+        "std": 52.364109846344185,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 301.6666666666667,
+        "std": 52.315283511502535,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 126.66666666666667,
+        "std": 44.07821331325589,
+        "n": 3
+      },
+      "collision": {
+        "mean": 89.66666666666667,
+        "std": 14.383632673594278,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 100.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 2.5778390407546414,
+        "std": 0.7807675270463525,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 817.8333333333334,
+        "std": 9.800793618659437,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 256.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 3124.0,
+        "std": 155.26965790735377,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.9240979958683191,
+        "std": 0.003535874326350788,
+        "n": 3
+      },
+      "steps": {
+        "mean": 200.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": -277.86013959556595,
+        "std": 34.87878560499195,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    },
+    "random": {
+      "victims_total": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 3.3333333333333335,
+        "std": 1.247219128924647,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 0.4166666666666667,
+        "std": 0.15590239111558088,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 3.1666666666666665,
+        "std": 0.8498365855987975,
+        "n": 3
+      },
+      "false_positives_reported": {
+        "mean": 5.0,
+        "std": 0.816496580927726,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 0.5143229166666666,
+        "std": 0.06460748036487124,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.1796875,
+        "std": 0.0229993772560621,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 4.0,
+        "std": 1.632993161855452,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 6.0,
+        "std": 3.559026084010437,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 53.0,
+        "std": 17.281975195754296,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 12.0,
+        "std": 4.320493798938574,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 43.0,
+        "std": 4.320493798938574,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 184.0,
+        "std": 15.57776192739723,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 5.0,
+        "std": 2.160246899469287,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 5.333333333333333,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 3.3333333333333335,
+        "std": 1.247219128924647,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 5.0,
+        "std": 0.816496580927726,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 64.33333333333333,
+        "std": 18.372685039360892,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 53.0,
+        "std": 17.281975195754296,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 8.0,
+        "std": 9.93310961716756,
+        "n": 3
+      },
+      "collision": {
+        "mean": 7.333333333333333,
+        "std": 2.6246692913372702,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 5.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 6.333333333333333,
+        "std": 2.6246692913372702,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 3.9943241943241947,
+        "std": 0.2860673195424827,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 239.33333333333334,
+        "std": 14.435681102354987,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 131.66666666666666,
+        "std": 16.539514973407037,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 1005.6666666666666,
+        "std": 192.61417970186469,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.8794876075206721,
+        "std": 0.030773221337645287,
+        "n": 3
+      },
+      "steps": {
+        "mean": 80.33333333333333,
+        "std": 20.531818125912658,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 5.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": -97.37401865621503,
+        "std": 33.807272962399146,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    },
+    "mappo": {
+      "victims_total": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 7.0,
+        "std": 0.816496580927726,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 0.875,
+        "std": 0.10206207261596575,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 1.5138888888888886,
+        "std": 0.816732801554953,
+        "n": 3
+      },
+      "false_positives_reported": {
+        "mean": 6.0,
+        "std": 2.943920288775949,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 0.9388020833333334,
+        "std": 0.025581878521339193,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.2955729166666667,
+        "std": 0.030145408601016215,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 7.333333333333333,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 6.333333333333333,
+        "std": 4.0276819911981905,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 85.33333333333333,
+        "std": 13.021349989749739,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 19.333333333333332,
+        "std": 2.8674417556808756,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 67.0,
+        "std": 3.559026084010437,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 134.0,
+        "std": 16.391054470858997,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 8.333333333333334,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 6.333333333333333,
+        "std": 3.39934634239519,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 7.0,
+        "std": 0.816496580927726,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 6.0,
+        "std": 2.943920288775949,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 102.0,
+        "std": 19.30457631409368,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 85.33333333333333,
+        "std": 13.021349989749739,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 8.0,
+        "std": 4.242640687119285,
+        "n": 3
+      },
+      "collision": {
+        "mean": 30.666666666666668,
+        "std": 11.08552609887726,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 5.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 4.580269115687088,
+        "std": 0.8951828137797646,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 200.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 240.33333333333334,
+        "std": 6.548960901462833,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 797.3333333333334,
+        "std": 258.8079511057486,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.7509916342497069,
+        "std": 0.07231808363398552,
+        "n": 3
+      },
+      "steps": {
+        "mean": 44.333333333333336,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 5.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": -58.46175133362994,
+        "std": 72.58223008246104,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    }
+  },
+  "low_battery": {
+    "heuristic": {
+      "victims_total": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 7.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 0.875,
+        "std": 0.0,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 2.3333333333333335,
+        "std": 0.2428104530282279,
+        "n": 3
+      },
+      "false_positives_reported": {
+        "mean": 19.0,
+        "std": 4.546060565661952,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 0.81640625,
+        "std": 0.06354913719746057,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.4309895833333333,
+        "std": 0.0433028363237393,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 7.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 2.6666666666666665,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 183.66666666666666,
+        "std": 33.48963355361709,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 72.66666666666667,
+        "std": 10.338708279513883,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 68.0,
+        "std": 7.874007874011811,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 331.3333333333333,
+        "std": 6.342099196813483,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 7.666666666666667,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 19.0,
+        "std": 4.546060565661952,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 7.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 19.0,
+        "std": 4.546060565661952,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 187.33333333333334,
+        "std": 34.120700787384514,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 183.66666666666666,
+        "std": 33.48963355361709,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 68.0,
+        "std": 35.95367389665021,
+        "n": 3
+      },
+      "collision": {
+        "mean": 33.666666666666664,
+        "std": 4.988876515698588,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 59.333333333333336,
+        "std": 1.699673171197595,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 2.9028201460871035,
+        "std": 0.5035789069464187,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 507.13333333333327,
+        "std": 4.6885202593379285,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 209.0,
+        "std": 16.268579122549905,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 2007.6666666666667,
+        "std": 141.4975461114275,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.904978435569944,
+        "std": 0.01313263057371103,
+        "n": 3
+      },
+      "steps": {
+        "mean": 200.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": -44.53753837801986,
+        "std": 13.653016752589176,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    },
+    "coverage": {
+      "victims_total": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 5.333333333333333,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 0.6666666666666666,
+        "std": 0.05892556509887896,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 3.877777777777778,
+        "std": 1.100953570970229,
+        "n": 3
+      },
+      "false_positives_reported": {
+        "mean": 17.0,
+        "std": 1.632993161855452,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 0.67578125,
+        "std": 0.10970003786367472,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.38671875,
+        "std": 0.05221337931188391,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 5.333333333333333,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 12.0,
+        "std": 11.313708498984761,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 168.33333333333334,
+        "std": 47.3168985552613,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 71.0,
+        "std": 17.146428199482248,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 74.66666666666667,
+        "std": 18.92675942210452,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 259.3333333333333,
+        "std": 66.61497996363548,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 6.0,
+        "std": 0.816496580927726,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 18.0,
+        "std": 1.4142135623730951,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 5.333333333333333,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 17.0,
+        "std": 1.632993161855452,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 176.33333333333334,
+        "std": 46.197643037521104,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 168.33333333333334,
+        "std": 47.3168985552613,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 63.666666666666664,
+        "std": 34.96982826507572,
+        "n": 3
+      },
+      "collision": {
+        "mean": 20.333333333333332,
+        "std": 4.784233364802441,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 56.333333333333336,
+        "std": 2.0548046676563256,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 4.222459995684626,
+        "std": 0.711174229871721,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 502.1666666666667,
+        "std": 3.4721111093332766,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 173.0,
+        "std": 28.083209693100727,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 1000.0,
+        "std": 247.43618705974814,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.849280664860486,
+        "std": 0.01925393235705437,
+        "n": 3
+      },
+      "steps": {
+        "mean": 200.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": -32.82529001736322,
+        "std": 36.75652273744696,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    },
+    "nearest": {
+      "victims_total": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 7.333333333333333,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 0.9166666666666666,
+        "std": 0.05892556509887896,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 3.148809523809524,
+        "std": 2.555187356399498,
+        "n": 3
+      },
+      "false_positives_reported": {
+        "mean": 18.333333333333332,
+        "std": 2.8674417556808756,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 0.9205729166666666,
+        "std": 0.035276607250375173,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.40625,
+        "std": 0.11034724134238699,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 7.333333333333333,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 5.0,
+        "std": 2.8284271247461903,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 163.0,
+        "std": 55.47972602672079,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 64.0,
+        "std": 28.890598240027266,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 100.0,
+        "std": 4.546060565661952,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 263.6666666666667,
+        "std": 40.778534658431376,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 7.333333333333333,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 19.666666666666668,
+        "std": 1.699673171197595,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 7.333333333333333,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 18.333333333333332,
+        "std": 2.8674417556808756,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 166.66666666666666,
+        "std": 56.09713797413277,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 163.0,
+        "std": 55.47972602672079,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 56.666666666666664,
+        "std": 20.417857108151406,
+        "n": 3
+      },
+      "collision": {
+        "mean": 31.666666666666668,
+        "std": 5.2493385826745405,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 56.333333333333336,
+        "std": 2.6246692913372702,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 3.5901623659309014,
+        "std": 0.3783169532173784,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 501.1666666666667,
+        "std": 9.800793618659437,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 235.66666666666666,
+        "std": 9.030811456096044,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 1269.6666666666667,
+        "std": 273.76672957505673,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.8381017578848818,
+        "std": 0.028611265387115774,
+        "n": 3
+      },
+      "steps": {
+        "mean": 200.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": -18.464271488075408,
+        "std": 29.52455235993337,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    },
+    "random": {
+      "victims_total": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 2.6666666666666665,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 0.3333333333333333,
+        "std": 0.11785113019775792,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 4.583333333333333,
+        "std": 2.4692553983381753,
+        "n": 3
+      },
+      "false_positives_reported": {
+        "mean": 1.3333333333333333,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 0.3815104166666667,
+        "std": 0.07344950404255444,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.09505208333333333,
+        "std": 0.014381980491129247,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 3.0,
+        "std": 0.816496580927726,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 9.0,
+        "std": 1.4142135623730951,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 22.0,
+        "std": 4.546060565661952,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 5.666666666666667,
+        "std": 4.0276819911981905,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 29.0,
+        "std": 4.546060565661952,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 54.666666666666664,
+        "std": 4.027681991198191,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 3.3333333333333335,
+        "std": 1.247219128924647,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 1.6666666666666667,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 2.6666666666666665,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 1.3333333333333333,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 27.333333333333332,
+        "std": 3.8586123009300755,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 22.0,
+        "std": 4.546060565661952,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 0.3333333333333333,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "collision": {
+        "mean": 0.6666666666666666,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 3.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 2.6666666666666665,
+        "std": 2.494438257849294,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 5.902272019919079,
+        "std": 1.4395204269113433,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 93.46666666666665,
+        "std": 7.521229213957578,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 97.66666666666667,
+        "std": 18.803073034893938,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 225.66666666666666,
+        "std": 41.47556174691576,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.6964887774133386,
+        "std": 0.03901299926056807,
+        "n": 3
+      },
+      "steps": {
+        "mean": 39.666666666666664,
+        "std": 6.944222218666553,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 3.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": -7.306731366957227,
+        "std": 27.681351735705732,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    },
+    "mappo": {
+      "victims_total": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 3.3333333333333335,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 0.4166666666666667,
+        "std": 0.11785113019775792,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 1.1666666666666667,
+        "std": 0.5137011669140814,
+        "n": 3
+      },
+      "false_positives_reported": {
+        "mean": 3.0,
+        "std": 1.632993161855452,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 0.6953125,
+        "std": 0.022326078384742508,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.20052083333333334,
+        "std": 0.05046307910176068,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 3.3333333333333335,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 17.0,
+        "std": 8.981462390204987,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 51.666666666666664,
+        "std": 16.539514973407037,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 12.666666666666666,
+        "std": 6.649979114420002,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 43.666666666666664,
+        "std": 4.642796092394707,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 71.0,
+        "std": 27.434771124736336,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 4.0,
+        "std": 1.632993161855452,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 3.0,
+        "std": 1.632993161855452,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 3.3333333333333335,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 3.0,
+        "std": 1.632993161855452,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 58.0,
+        "std": 11.575836902790225,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 51.666666666666664,
+        "std": 16.539514973407037,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 1.3333333333333333,
+        "std": 1.247219128924647,
+        "n": 3
+      },
+      "collision": {
+        "mean": 22.333333333333332,
+        "std": 16.77961726487096,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 3.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 3.6666666666666665,
+        "std": 3.299831645537222,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 2.8657576744691085,
+        "std": 0.20043540283582226,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 110.83333333333333,
+        "std": 23.152873591750023,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 178.0,
+        "std": 5.715476066494082,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 432.0,
+        "std": 220.10149174112078,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.6602858241672303,
+        "std": 0.13423979643834386,
+        "n": 3
+      },
+      "steps": {
+        "mean": 56.666666666666664,
+        "std": 19.73716179078328,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 3.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": -59.55649705910427,
+        "std": 74.95823429929284,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    }
+  },
+  "high_severity": {
+    "heuristic": {
+      "victims_total": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 7.666666666666667,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 0.9583333333333334,
+        "std": 0.05892556509887896,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 1.4464285714285714,
+        "std": 0.8979615994092429,
+        "n": 3
+      },
+      "false_positives_reported": {
+        "mean": 14.333333333333334,
+        "std": 4.189935029992179,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 0.9765625,
+        "std": 0.019136638615493577,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.6263020833333334,
+        "std": 0.05752792196451699,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 7.666666666666667,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 10.666666666666666,
+        "std": 13.695092389449425,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 274.6666666666667,
+        "std": 29.10135544762286,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 108.33333333333333,
+        "std": 23.328570942563587,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 73.33333333333333,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 353.6666666666667,
+        "std": 32.561053764001905,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 8.0,
+        "std": 0.816496580927726,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 14.333333333333334,
+        "std": 4.189935029992179,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 7.666666666666667,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 14.333333333333334,
+        "std": 4.189935029992179,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 276.3333333333333,
+        "std": 29.780679792256066,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 274.6666666666667,
+        "std": 29.10135544762286,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 88.33333333333333,
+        "std": 17.13346303452853,
+        "n": 3
+      },
+      "collision": {
+        "mean": 53.666666666666664,
+        "std": 8.219218670625303,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 60.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 2.014113812702995,
+        "std": 0.5478372673174191,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 490.23333333333335,
+        "std": 3.412070078738434,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 250.0,
+        "std": 4.898979485566356,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 2221.3333333333335,
+        "std": 223.05355610007405,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.8979162517915554,
+        "std": 0.010506644567871377,
+        "n": 3
+      },
+      "steps": {
+        "mean": 200.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": -67.83155463349715,
+        "std": 13.078063114108605,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    },
+    "coverage": {
+      "victims_total": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 7.666666666666667,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 0.9583333333333334,
+        "std": 0.05892556509887896,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 2.4404761904761902,
+        "std": 0.13780758217607417,
+        "n": 3
+      },
+      "false_positives_reported": {
+        "mean": 16.333333333333332,
+        "std": 2.0548046676563256,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 0.9973958333333334,
+        "std": 0.003682847818679935,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.57421875,
+        "std": 0.042192322255259505,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 4.333333333333333,
+        "std": 3.6817870057290873,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 225.0,
+        "std": 14.352700094407323,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 90.33333333333333,
+        "std": 16.519348924485158,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 114.0,
+        "std": 7.788880963698615,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 164.66666666666666,
+        "std": 13.719410418171119,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 8.333333333333334,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 16.333333333333332,
+        "std": 2.0548046676563256,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 7.666666666666667,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 16.333333333333332,
+        "std": 2.0548046676563256,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 226.33333333333334,
+        "std": 14.817407180595247,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 225.0,
+        "std": 14.352700094407323,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 62.0,
+        "std": 23.53720459187964,
+        "n": 3
+      },
+      "collision": {
+        "mean": 24.0,
+        "std": 2.8284271247461903,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 60.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 2.3423151505245325,
+        "std": 0.4182901113408124,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 481.0,
+        "std": 3.5355339059327378,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 255.33333333333334,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 755.6666666666666,
+        "std": 102.07948972355916,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.7450405223031185,
+        "std": 0.023724080907440055,
+        "n": 3
+      },
+      "steps": {
+        "mean": 200.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": 56.276509003407256,
+        "std": 20.865440242106782,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    },
+    "nearest": {
+      "victims_total": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 7.666666666666667,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 0.9583333333333334,
+        "std": 0.05892556509887896,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 2.494047619047619,
+        "std": 0.36197132846454216,
+        "n": 3
+      },
+      "false_positives_reported": {
+        "mean": 19.333333333333332,
+        "std": 2.3570226039551585,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 0.99609375,
+        "std": 0.005524271728019903,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.6341145833333334,
+        "std": 0.025779934730759544,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 7.666666666666667,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 3.3333333333333335,
+        "std": 2.494438257849294,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 256.0,
+        "std": 2.943920288775949,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 120.33333333333333,
+        "std": 3.2998316455372216,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 102.66666666666667,
+        "std": 6.944222218666553,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 249.33333333333334,
+        "std": 33.55923452974192,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 8.666666666666666,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 19.333333333333332,
+        "std": 2.3570226039551585,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 7.666666666666667,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 19.333333333333332,
+        "std": 2.3570226039551585,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 259.6666666666667,
+        "std": 2.0548046676563256,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 256.0,
+        "std": 2.943920288775949,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 69.0,
+        "std": 8.48528137423857,
+        "n": 3
+      },
+      "collision": {
+        "mean": 35.666666666666664,
+        "std": 14.70449666674185,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 60.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 2.30024021393069,
+        "std": 0.3211432561495156,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 479.0,
+        "std": 3.082207001484488,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 255.0,
+        "std": 1.4142135623730951,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 1091.0,
+        "std": 252.29083746078982,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.8029836720583617,
+        "std": 0.04028137589233158,
+        "n": 3
+      },
+      "steps": {
+        "mean": 200.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": 9.335287964952387,
+        "std": 67.32056749928888,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    },
+    "random": {
+      "victims_total": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 2.6666666666666665,
+        "std": 1.247219128924647,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 0.3333333333333333,
+        "std": 0.15590239111558088,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 4.888888888888888,
+        "std": 1.7708197167232476,
+        "n": 3
+      },
+      "false_positives_reported": {
+        "mean": 4.333333333333333,
+        "std": 1.699673171197595,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 0.4231770833333333,
+        "std": 0.07840661050689894,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.20182291666666666,
+        "std": 0.07019183318720601,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 2.6666666666666665,
+        "std": 1.247219128924647,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 16.333333333333332,
+        "std": 15.369522511198006,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 57.333333333333336,
+        "std": 18.90913947157711,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 18.666666666666668,
+        "std": 17.326921891156037,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 33.666666666666664,
+        "std": 8.339997335464536,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 77.0,
+        "std": 6.164414002968976,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 3.0,
+        "std": 1.4142135623730951,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 4.333333333333333,
+        "std": 1.699673171197595,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 2.6666666666666665,
+        "std": 1.247219128924647,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 4.333333333333333,
+        "std": 1.699673171197595,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 67.0,
+        "std": 22.090722034374522,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 57.333333333333336,
+        "std": 18.90913947157711,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 4.666666666666667,
+        "std": 1.8856180831641267,
+        "n": 3
+      },
+      "collision": {
+        "mean": 0.6666666666666666,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 3.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 2.6666666666666665,
+        "std": 2.494438257849294,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 5.535656307977736,
+        "std": 1.202603278284971,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 130.46666666666667,
+        "std": 8.742743022390375,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 108.33333333333333,
+        "std": 20.07209228976613,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 304.6666666666667,
+        "std": 30.291179500896884,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.7383368143320785,
+        "std": 0.041228807149666,
+        "n": 3
+      },
+      "steps": {
+        "mean": 52.666666666666664,
+        "std": 6.128258770283412,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 3.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": -16.130490773060803,
+        "std": 34.01433527097832,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    },
+    "mappo": {
+      "victims_total": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 6.0,
+        "std": 0.816496580927726,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 0.75,
+        "std": 0.10206207261596575,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 1.1333333333333333,
+        "std": 0.18856180831641264,
+        "n": 3
+      },
+      "false_positives_reported": {
+        "mean": 3.6666666666666665,
+        "std": 2.0548046676563256,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 0.81640625,
+        "std": 0.06473855674300028,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.3541666666666667,
+        "std": 0.05311478659992484,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 6.0,
+        "std": 0.816496580927726,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 5.333333333333333,
+        "std": 3.6817870057290873,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 105.0,
+        "std": 22.105806175452337,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 31.333333333333332,
+        "std": 19.362047641943473,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 50.333333333333336,
+        "std": 6.236095644623236,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 65.66666666666667,
+        "std": 13.199326582148887,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 6.333333333333333,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 4.0,
+        "std": 2.160246899469287,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 6.0,
+        "std": 0.816496580927726,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 3.6666666666666665,
+        "std": 2.0548046676563256,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 121.0,
+        "std": 10.801234497346433,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 105.0,
+        "std": 22.105806175452337,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 5.666666666666667,
+        "std": 4.189935029992179,
+        "n": 3
+      },
+      "collision": {
+        "mean": 17.666666666666668,
+        "std": 16.048537489614297,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 3.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 0.3333333333333333,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 2.209985326807757,
+        "std": 0.32881918947878713,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 121.33333333333333,
+        "std": 1.8856180831641267,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 209.0,
+        "std": 16.57307052620807,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 393.6666666666667,
+        "std": 167.96891246762166,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.6269821111450451,
+        "std": 0.10521617304887819,
+        "n": 3
+      },
+      "steps": {
+        "mean": 45.666666666666664,
+        "std": 1.699673171197595,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 3.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": 32.236668926312966,
+        "std": 57.711566000449494,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    }
+  },
+  "medium_preset": {
+    "heuristic": {
+      "victims_total": {
+        "mean": 14.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 13.333333333333334,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 0.9523809523809524,
+        "std": 0.0673435029701474,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 3.2619047619047614,
+        "std": 0.538748023761179,
+        "n": 3
+      },
+      "false_positives_reported": {
+        "mean": 37.0,
+        "std": 2.160246899469287,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 0.9079861111111112,
+        "std": 0.04735479755897869,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.41840277777777773,
+        "std": 0.057423039612990376,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 13.333333333333334,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 7.0,
+        "std": 2.943920288775949,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 390.3333333333333,
+        "std": 66.01178345989112,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 131.66666666666666,
+        "std": 23.66901396810231,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 160.0,
+        "std": 12.328828005937952,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 923.3333333333334,
+        "std": 43.65266951236265,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 13.333333333333334,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 37.0,
+        "std": 2.160246899469287,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 13.333333333333334,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 37.0,
+        "std": 2.160246899469287,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 396.3333333333333,
+        "std": 65.7892257305269,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 390.3333333333333,
+        "std": 66.01178345989112,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 139.66666666666666,
+        "std": 82.97121321411554,
+        "n": 3
+      },
+      "collision": {
+        "mean": 95.0,
+        "std": 26.870057685088806,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 150.33333333333334,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 3.228262414536674,
+        "std": 0.6394073089361046,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 1316.266666666667,
+        "std": 14.726468989166738,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 523.0,
+        "std": 27.27636339397171,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 6073.0,
+        "std": 475.34618963446,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.92047675018759,
+        "std": 0.004390666586989129,
+        "n": 3
+      },
+      "steps": {
+        "mean": 300.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": -310.8551186363391,
+        "std": 131.36259467706356,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    },
+    "coverage": {
+      "victims_total": {
+        "mean": 14.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 13.333333333333334,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 0.9523809523809524,
+        "std": 0.033671751485073675,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 3.342490842490843,
+        "std": 1.1135320269836924,
+        "n": 3
+      },
+      "false_positives_reported": {
+        "mean": 37.333333333333336,
+        "std": 7.408703590297623,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 0.9594907407407408,
+        "std": 0.007807139793537075,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.4797453703703704,
+        "std": 0.05439199137735732,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 13.333333333333334,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 6.0,
+        "std": 1.4142135623730951,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 438.6666666666667,
+        "std": 33.559234529741914,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 168.0,
+        "std": 26.993826454703797,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 249.33333333333334,
+        "std": 7.586537784494028,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 470.6666666666667,
+        "std": 8.993825042154693,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 13.333333333333334,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 37.333333333333336,
+        "std": 7.408703590297623,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 13.333333333333334,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 37.333333333333336,
+        "std": 7.408703590297623,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 441.3333333333333,
+        "std": 33.16959786042367,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 438.6666666666667,
+        "std": 33.559234529741914,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 140.66666666666666,
+        "std": 37.4195433192633,
+        "n": 3
+      },
+      "collision": {
+        "mean": 43.666666666666664,
+        "std": 5.436502143433364,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 150.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 2.7374654997090997,
+        "std": 0.3838015819376634,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 1227.8333333333333,
+        "std": 5.038738819276991,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 552.6666666666666,
+        "std": 4.496912521077347,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 1870.6666666666667,
+        "std": 39.47432358156656,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.7718678595156397,
+        "std": 0.004986733379758499,
+        "n": 3
+      },
+      "steps": {
+        "mean": 300.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": -8.217768962247328,
+        "std": 16.379555700638065,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    },
+    "nearest": {
+      "victims_total": {
+        "mean": 14.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 13.666666666666666,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 0.9761904761904763,
+        "std": 0.033671751485073675,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 1.6153846153846156,
+        "std": 1.0301282010578394,
+        "n": 3
+      },
+      "false_positives_reported": {
+        "mean": 43.666666666666664,
+        "std": 2.494438257849294,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 0.9924768518518517,
+        "std": 0.009438371776794042,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.48263888888888884,
+        "std": 0.09001028747788695,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 13.666666666666666,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 9.0,
+        "std": 2.160246899469287,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 425.6666666666667,
+        "std": 69.81085557100383,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 167.66666666666666,
+        "std": 58.551022384090125,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 232.66666666666666,
+        "std": 4.109609335312651,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 592.0,
+        "std": 58.349521563305615,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 14.0,
+        "std": 0.816496580927726,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 44.333333333333336,
+        "std": 2.494438257849294,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 13.666666666666666,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 43.666666666666664,
+        "std": 2.494438257849294,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 433.3333333333333,
+        "std": 70.62734755193786,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 425.6666666666667,
+        "std": 69.81085557100383,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 135.0,
+        "std": 15.641824275533422,
+        "n": 3
+      },
+      "collision": {
+        "mean": 54.0,
+        "std": 3.265986323710904,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 150.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 3.6923577589208763,
+        "std": 0.21439353627465513,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 1236.5,
+        "std": 8.95358401237553,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 571.6666666666666,
+        "std": 5.436502143433363,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 2403.6666666666665,
+        "std": 325.39343707101546,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.8055184441662963,
+        "std": 0.02182804303671603,
+        "n": 3
+      },
+      "steps": {
+        "mean": 300.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": -55.18719227409715,
+        "std": 35.307667810775875,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    },
+    "random": {
+      "victims_total": {
+        "mean": 14.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 5.0,
+        "std": 0.816496580927726,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 0.35714285714285715,
+        "std": 0.05832118435198042,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 4.6611111111111105,
+        "std": 1.2323068801697004,
+        "n": 3
+      },
+      "false_positives_reported": {
+        "mean": 7.666666666666667,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 0.3640046296296296,
+        "std": 0.06806106679624611,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.10185185185185186,
+        "std": 0.02679591875645886,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 5.0,
+        "std": 0.816496580927726,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 12.666666666666666,
+        "std": 5.185449728701348,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 58.666666666666664,
+        "std": 15.173075568988056,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 17.333333333333332,
+        "std": 13.523641850067197,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 63.333333333333336,
+        "std": 12.498888839501783,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 172.33333333333334,
+        "std": 18.190351532856337,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 5.333333333333333,
+        "std": 1.247219128924647,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 9.0,
+        "std": 1.632993161855452,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 5.0,
+        "std": 0.816496580927726,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 7.666666666666667,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 77.0,
+        "std": 20.83266665599966,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 58.666666666666664,
+        "std": 15.173075568988056,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 4.333333333333333,
+        "std": 4.784233364802441,
+        "n": 3
+      },
+      "collision": {
+        "mean": 4.666666666666667,
+        "std": 1.699673171197595,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 5.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 4.0,
+        "std": 1.632993161855452,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 5.116127833519138,
+        "std": 0.5415460479937748,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 270.8,
+        "std": 6.393746945258309,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 209.66666666666666,
+        "std": 39.20317447463775,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 893.6666666666666,
+        "std": 149.18519438007988,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.8047534815060816,
+        "std": 0.05259856823899309,
+        "n": 3
+      },
+      "steps": {
+        "mean": 67.33333333333333,
+        "std": 1.247219128924647,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 5.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": -88.4919202106018,
+        "std": 29.538112315057877,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    },
+    "mappo": {
+      "victims_total": {
+        "mean": 14.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 9.666666666666666,
+        "std": 1.247219128924647,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 0.6904761904761904,
+        "std": 0.08908708063747481,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 1.365909090909091,
+        "std": 0.1855952377796946,
+        "n": 3
+      },
+      "false_positives_reported": {
+        "mean": 4.666666666666667,
+        "std": 1.8856180831641267,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 0.8177083333333334,
+        "std": 0.12816686684230383,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.25115740740740744,
+        "std": 0.03689207743173433,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 10.0,
+        "std": 1.632993161855452,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 8.333333333333334,
+        "std": 2.0548046676563256,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 155.33333333333334,
+        "std": 19.154343864744856,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 43.666666666666664,
+        "std": 14.884742374510736,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 117.0,
+        "std": 8.04155872120988,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 153.66666666666666,
+        "std": 14.38363267359428,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 10.666666666666666,
+        "std": 1.699673171197595,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 5.0,
+        "std": 2.160246899469287,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 9.666666666666666,
+        "std": 1.247219128924647,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 4.666666666666667,
+        "std": 1.8856180831641267,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 165.66666666666666,
+        "std": 17.13346303452853,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 155.33333333333334,
+        "std": 19.154343864744856,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 8.333333333333334,
+        "std": 5.557777333511022,
+        "n": 3
+      },
+      "collision": {
+        "mean": 32.333333333333336,
+        "std": 15.86050300449376,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 5.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 2.6666666666666665,
+        "std": 3.7712361663282534,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 4.1941041143315125,
+        "std": 0.2497378752202667,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 269.0,
+        "std": 26.870057685088806,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 471.0,
+        "std": 73.824115301167,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 903.3333333333334,
+        "std": 157.99648378647194,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.6538845564133394,
+        "std": 0.05848341392165893,
+        "n": 3
+      },
+      "steps": {
+        "mean": 77.0,
+        "std": 30.40833219146796,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 5.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": -0.09024422236241018,
+        "std": 90.86074050735529,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    }
+  },
+  "large_preset": {
+    "heuristic": {
+      "victims_total": {
+        "mean": 24.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 22.666666666666668,
+        "std": 1.247219128924647,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 0.9444444444444445,
+        "std": 0.05196746370519363,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 1.858350586611456,
+        "std": 0.9089490986316999,
+        "n": 3
+      },
+      "false_positives_reported": {
+        "mean": 82.33333333333333,
+        "std": 11.897712198383164,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 0.9609375,
+        "std": 0.029972674322700794,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.5777994791666666,
+        "std": 0.07896010907675044,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 22.666666666666668,
+        "std": 1.247219128924647,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 0.3333333333333333,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 1019.3333333333334,
+        "std": 187.81965345038367,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 446.6666666666667,
+        "std": 81.99322465233872,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 293.3333333333333,
+        "std": 3.091206165165235,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 1617.0,
+        "std": 142.1290493413175,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 23.666666666666668,
+        "std": 1.247219128924647,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 83.0,
+        "std": 12.192894105447921,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 22.666666666666668,
+        "std": 1.247219128924647,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 82.33333333333333,
+        "std": 11.897712198383164,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 1044.3333333333333,
+        "std": 194.88857215228285,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 1019.3333333333334,
+        "std": 187.81965345038367,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 343.6666666666667,
+        "std": 90.13076919429655,
+        "n": 3
+      },
+      "collision": {
+        "mean": 120.66666666666667,
+        "std": 21.23414441151065,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 322.0,
+        "std": 9.899494936611665,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 3.4950189883383493,
+        "std": 0.15452354769284776,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 2755.966666666667,
+        "std": 16.218165398370218,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 984.0,
+        "std": 30.692018506445613,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 9927.333333333334,
+        "std": 1146.986292662452,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.9085839666418799,
+        "std": 0.012253089859435514,
+        "n": 3
+      },
+      "steps": {
+        "mean": 400.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": -536.279960838613,
+        "std": 85.88659249022881,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    },
+    "coverage": {
+      "victims_total": {
+        "mean": 24.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 22.666666666666668,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 0.9444444444444445,
+        "std": 0.01964185503295969,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 1.9822134387351777,
+        "std": 0.9635044401769974,
+        "n": 3
+      },
+      "false_positives_reported": {
+        "mean": 79.0,
+        "std": 6.683312551921141,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 0.994140625,
+        "std": 0.004784159653873394,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.6487630208333334,
+        "std": 0.047423369404881024,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 22.666666666666668,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 0.6666666666666666,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 1298.6666666666667,
+        "std": 319.53855618514785,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 530.3333333333334,
+        "std": 77.71028817916512,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 463.6666666666667,
+        "std": 16.006942938057293,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 928.0,
+        "std": 45.10727953076606,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 24.333333333333332,
+        "std": 1.699673171197595,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 79.66666666666667,
+        "std": 6.342099196813483,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 22.666666666666668,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 79.0,
+        "std": 6.683312551921141,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 1322.0,
+        "std": 327.5484696957078,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 1298.6666666666667,
+        "std": 319.53855618514785,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 511.6666666666667,
+        "std": 235.7574082729015,
+        "n": 3
+      },
+      "collision": {
+        "mean": 126.0,
+        "std": 30.40833219146796,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 281.3333333333333,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 2.747025604411274,
+        "std": 0.2522227595873123,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 2614.1666666666665,
+        "std": 38.86372201538202,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 1018.0,
+        "std": 4.898979485566356,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 4321.0,
+        "std": 304.0142540517906,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.808677568273945,
+        "std": 0.011584580399632354,
+        "n": 3
+      },
+      "steps": {
+        "mean": 400.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": -307.6895726736068,
+        "std": 96.38271916557471,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    },
+    "nearest": {
+      "victims_total": {
+        "mean": 24.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 24.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 1.5555555555555554,
+        "std": 0.5531196597705521,
+        "n": 3
+      },
+      "false_positives_reported": {
+        "mean": 78.0,
+        "std": 6.164414002968976,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 0.9993489583333334,
+        "std": 0.0009207119546699837,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.6184895833333334,
+        "std": 0.032685274390784426,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 24.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 0.3333333333333333,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 1139.6666666666667,
+        "std": 194.2409729062217,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 487.0,
+        "std": 65.82299496883036,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 417.3333333333333,
+        "std": 7.717224601860151,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 1258.6666666666667,
+        "std": 136.24569310216336,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 26.333333333333332,
+        "std": 1.8856180831641267,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 78.33333333333333,
+        "std": 6.599663291074444,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 24.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 78.0,
+        "std": 6.164414002968976,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 1161.0,
+        "std": 202.49115207007605,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 1139.6666666666667,
+        "std": 194.2409729062217,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 418.0,
+        "std": 129.6328147756835,
+        "n": 3
+      },
+      "collision": {
+        "mean": 91.0,
+        "std": 12.027745701779143,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 286.6666666666667,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 2.8112900959756946,
+        "std": 0.264766482017715,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 2629.0,
+        "std": 31.562108083375335,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 1023.3333333333334,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 5009.666666666667,
+        "std": 549.307645030441,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.8288607058321014,
+        "std": 0.016675901422442074,
+        "n": 3
+      },
+      "steps": {
+        "mean": 400.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": -177.2469944589776,
+        "std": 201.79408974054354,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    },
+    "random": {
+      "victims_total": {
+        "mean": 24.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 7.666666666666667,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 0.3194444444444445,
+        "std": 0.0392837100659193,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 3.502645502645503,
+        "std": 0.897008768380029,
+        "n": 3
+      },
+      "false_positives_reported": {
+        "mean": 13.666666666666666,
+        "std": 4.988876515698588,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 0.3333333333333333,
+        "std": 0.008144528647914586,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.109375,
+        "std": 0.01283229384402801,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 8.0,
+        "std": 0.816496580927726,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 2.0,
+        "std": 2.160246899469287,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 127.0,
+        "std": 17.90716802475106,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 36.0,
+        "std": 12.355835328567093,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 99.0,
+        "std": 7.483314773547883,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 375.6666666666667,
+        "std": 12.283683848458853,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 10.333333333333334,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 13.666666666666666,
+        "std": 4.988876515698588,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 7.666666666666667,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 13.666666666666666,
+        "std": 4.988876515698588,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 140.66666666666666,
+        "std": 13.59738536958076,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 127.0,
+        "std": 17.90716802475106,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 15.333333333333334,
+        "std": 8.73053390247253,
+        "n": 3
+      },
+      "collision": {
+        "mean": 14.0,
+        "std": 4.320493798938574,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 7.0,
+        "std": 3.7416573867739413,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 3.9600765506155415,
+        "std": 0.352790574536918,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 518.9333333333334,
+        "std": 27.3184105605644,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 341.3333333333333,
+        "std": 8.339997335464536,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 2037.3333333333333,
+        "std": 185.66157982259608,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.8554937809537163,
+        "std": 0.013676351730020473,
+        "n": 3
+      },
+      "steps": {
+        "mean": 91.66666666666667,
+        "std": 24.98443960192468,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": -329.54798674037283,
+        "std": 97.9654204749938,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    },
+    "mappo": {
+      "victims_total": {
+        "mean": 24.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "victims_reported": {
+        "mean": 18.666666666666668,
+        "std": 2.494438257849294,
+        "n": 3
+      },
+      "victim_report_rate": {
+        "mean": 0.7777777777777777,
+        "std": 0.10393492741038726,
+        "n": 3
+      },
+      "mean_victim_delay": {
+        "mean": 1.6014309764309764,
+        "std": 0.2274231015184336,
+        "n": 3
+      },
+      "false_positives_reported": {
+        "mean": 10.0,
+        "std": 0.816496580927726,
+        "n": 3
+      },
+      "coverage_fraction": {
+        "mean": 0.9267578125,
+        "std": 0.023960633098408783,
+        "n": 3
+      },
+      "reported_fraction": {
+        "mean": 0.2835286458333333,
+        "std": 0.021131292144684222,
+        "n": 3
+      },
+      "victims_detected": {
+        "mean": 19.0,
+        "std": 2.449489742783178,
+        "n": 3
+      },
+      "time_to_first_victim_report": {
+        "mean": 2.6666666666666665,
+        "std": 0.4714045207910317,
+        "n": 3
+      },
+      "total_hazard_reports": {
+        "mean": 307.0,
+        "std": 31.187604375242845,
+        "n": 3
+      },
+      "stale_dynamic_cells": {
+        "mean": 109.66666666666667,
+        "std": 10.873004286866728,
+        "n": 3
+      },
+      "new_area_covered": {
+        "mean": 227.0,
+        "std": 6.164414002968976,
+        "n": 3
+      },
+      "duplicate_coverage": {
+        "mean": 225.66666666666666,
+        "std": 11.556623882239812,
+        "n": 3
+      },
+      "victim_detected": {
+        "mean": 21.666666666666668,
+        "std": 1.247219128924647,
+        "n": 3
+      },
+      "false_victim_detected": {
+        "mean": 11.333333333333334,
+        "std": 1.699673171197595,
+        "n": 3
+      },
+      "victim_reported": {
+        "mean": 18.666666666666668,
+        "std": 2.494438257849294,
+        "n": 3
+      },
+      "false_victim_reported": {
+        "mean": 10.0,
+        "std": 0.816496580927726,
+        "n": 3
+      },
+      "hazard_detected": {
+        "mean": 347.6666666666667,
+        "std": 41.69998667732268,
+        "n": 3
+      },
+      "hazard_reported": {
+        "mean": 307.0,
+        "std": 31.187604375242845,
+        "n": 3
+      },
+      "hazard_reported_update": {
+        "mean": 7.666666666666667,
+        "std": 4.4969125210773475,
+        "n": 3
+      },
+      "collision": {
+        "mean": 33.333333333333336,
+        "std": 9.843215373488933,
+        "n": 3
+      },
+      "depleted": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "invalid_action": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "recharged": {
+        "mean": 1.3333333333333333,
+        "std": 0.9428090415820634,
+        "n": 3
+      },
+      "mean_hazard_report_delay": {
+        "mean": 3.446896446777752,
+        "std": 0.5889543169087732,
+        "n": 3
+      },
+      "battery_used": {
+        "mean": 482.3333333333333,
+        "std": 1.8408935028645435,
+        "n": 3
+      },
+      "new_cells": {
+        "mean": 949.0,
+        "std": 24.535688292770594,
+        "n": 3
+      },
+      "duplicate_cells": {
+        "mean": 1319.3333333333333,
+        "std": 87.03000759635853,
+        "n": 3
+      },
+      "duplicate_ratio": {
+        "mean": 0.5810821289398328,
+        "std": 0.018422288899262042,
+        "n": 3
+      },
+      "steps": {
+        "mean": 68.0,
+        "std": 2.449489742783178,
+        "n": 3
+      },
+      "drones_depleted": {
+        "mean": 8.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "return": {
+        "mean": 126.89105352484114,
+        "std": 49.65032846794567,
+        "n": 3
+      },
+      "seed": {
+        "mean": 2001.0,
+        "std": 0.816496580927726,
+        "n": 3
+      }
+    }
+  }
+}
